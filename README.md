@@ -1,6 +1,6 @@
 # Sense2Sim-MagDesk
 
-MagDesk: Interactive Tabletop Workspace based on Passive Magnetic Tracking, as an interactive page made by Sense2Sim.
+MagDesk: Interactive Tabletop Workspace Based on Passive Magnetic Tracking, as an interactive page made by Sense2Sim.
 
 Online: https://ambient-intelligence-lab-umich-eecs.github.io/Sense2Sim-MagDesk/
 
