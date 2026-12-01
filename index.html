@@ -1231,9 +1231,10 @@ body.nobar #dots { opacity: 0; pointer-events: none; }
 #preader .prh button { flex: none; height: 40px; min-width: 40px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--line-strong); background: var(--panel); color: var(--ink); font: 600 16px/1 var(--font); cursor: pointer; }
 #preader .prh button:is(:hover, :focus-visible) { border-color: var(--accent); outline: none; }
 #preader .prx { font-size: 24px; padding: 0; }
-#preader .prb { --pw: 880px; flex: 1; min-height: 0; position: relative; overflow: auto; display: flex; flex-direction: column; align-items: flex-start; gap: 18px; padding: 22px; background: color-mix(in srgb, var(--ink) 9%, var(--bg)); outline: none; overscroll-behavior: contain; }
-#preader .pp { position: relative; flex: none; width: var(--pw); margin: 0 auto; background: #fff; box-shadow: 0 2px 10px rgb(0 0 0 / 22%); }
+#preader .prb { --paper-zoom: 1; flex: 1; min-height: 0; position: relative; overflow: auto; display: flex; flex-direction: column; align-items: flex-start; gap: 18px; padding: 22px; background: color-mix(in srgb, var(--ink) 9%, var(--bg)); outline: none; overscroll-behavior: contain; }
+#preader .pp { position: relative; flex: none; width: 880px; zoom: var(--paper-zoom); margin: 0 auto; background: #fff; box-shadow: 0 2px 10px rgb(0 0 0 / 22%); }
 #preader .pp img { display: block; width: 100%; height: 100%; }
+#preader .pp canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 #preader .phl { position: absolute; border-radius: 3px; background: rgb(255 203 5 / 42%); box-shadow: 0 0 0 3px rgb(255 203 5 / 42%); mix-blend-mode: multiply; pointer-events: none; animation: phl 1.6s ease-out 1; }
 @keyframes phl { 0%, 30% { background: rgb(255 170 0 / 85%); box-shadow: 0 0 0 7px rgb(255 170 0 / 60%); } }
 /* a sentence the paper's pages hold: a click opens the paper at it */
@@ -1249,7 +1250,8 @@ body.nobar #dots { opacity: 0; pointer-events: none; }
 .unipaper .pg[hidden] { display: none; }
 .unipaper.real { padding: 0; background: #fff; }
 .unipaper.real > :not(.pg) { display: none; }
-@media (prefers-reduced-motion: reduce) { #pchip canvas, #pchip span, .pq.inpaper { transition: none; } #pchip.land::after, #preader .phl { animation: none; } }
+@media (prefers-reduced-motion: reduce) { #pchip canvas, #pchip span, .pq.inpaper { transition: none; } #pchip.land::after, #preader .pp canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+#preader .phl { animation: none; } }
 
 /* ---------- a first visit's guide (js/tour.js): a card with two or three steps, a ring round what each speaks of ---------- */
 #tour { position: absolute; left: 630px; top: 860px; z-index: 62; width: 660px; box-sizing: border-box; display: grid; grid-template-columns: 1fr auto; gap: 12px 20px; align-items: center; padding: 18px 20px 18px 24px; border-radius: 16px; border: 1.5px solid var(--accent); background: var(--panel); box-shadow: 0 18px 50px rgb(0 0 0 / 35%); animation: tourin .3s cubic-bezier(.22, 1, .36, 1); }
@@ -2499,7 +2501,7 @@ a.ppill.kb:is(:hover, :focus-visible) { background: color-mix(in srgb, var(--mea
 <button type="button" id="pchip" aria-label="Open the paper" hidden><canvas aria-hidden="true"></canvas><span>Open the paper</span></button>
 <div id="pveil" hidden></div>
 <div id="preader" role="dialog" aria-label="The paper" hidden>
-  <div class="prh"><b class="prt"></b><span class="prs"></span><button type="button" class="prz" aria-pressed="false">Zoom in</button><button type="button" class="prx" aria-label="Close">&times;</button></div>
+  <div class="prh"><b class="prt"></b><span class="prs"></span><button type="button" class="prz" aria-pressed="false">Zoom in</button><button type="button" class="pr3" aria-label="3× zoom" aria-pressed="false">3×</button><button type="button" class="prx" aria-label="Close">&times;</button></div>
   <div class="prb" tabindex="0"></div>
 </div>
 <!-- a first visit's guide (js/tour.js), and the button that shows it again on a page that offers it -->
@@ -7350,7 +7352,7 @@ const PAPER_MEDIA = {
 };
 // The paper's pages and where each of the page's sentences stands in them (tools/paper.mjs; do not edit; the
 // paper's own material: never in git). Read by template/js/paper.js.
-const PAPER_PAGES = {"n":31,"w":612,"h":792,"sizes":[[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792]],"quotes":{"an interactive tabletop workspace for 3d object tracking utilizing passive magnets and an array of embedded magnetometers":{"p":1,"r":[[0.362,0.6037,0.5062,0.0117],[0.1319,0.6188,0.3485,0.0117]]},"the ability to precisely track objects in realtime expands the interaction space":{"p":1,"r":[[0.6839,0.3622,0.1847,0.0117],[0.1319,0.3773,0.4818,0.0117]]},"require a direct lineofsight los between the tracked device and sensors or markers":{"p":1,"r":[[0.807,0.498,0.0611,0.0117],[0.1319,0.5131,0.5092,0.0117]]},"the estimated position accumulates errors over time":{"p":1,"r":[[0.846,0.5433,0.0216,0.0117],[0.1319,0.5584,0.3271,0.0117]]},"gausssense and its subsequent works instrument the backside of touchscreen displays with an analog hallsensor grid":{"p":3,"r":[[0.1319,0.7975,0.7363,0.0117],[0.1319,0.8126,0.2631,0.0117]]},"an alternative tracking modality is desired that is accurate stable and requires minimum instrumentation":{"p":1,"r":[[0.7185,0.5735,0.1497,0.0117],[0.1319,0.5886,0.7388,0.0117]]},"challenges associated with passive magnetic approaches including achieving longrange capabilities and system scalability":{"p":4,"r":[[0.3896,0.2566,0.4813,0.0117],[0.1319,0.2717,0.3228,0.0117]]},"compared with prior works that explored 3d tracking of permanent magnets magdesk provides a longer range":{"p":10,"r":[[0.1766,0.7392,0.6916,0.0117],[0.1319,0.7543,0.1506,0.0117]]},"magdesk uses a novel approach to dynamically adjust the position and number of magnetometers used":{"p":4,"r":[[0.3149,0.2868,0.5533,0.0117],[0.1319,0.3019,0.1354,0.0117]]},"112 lowcost magnetometers mlx90393 underneath the surface":{"p":6,"r":[[0.6702,0.6324,0.1998,0.0117],[0.1319,0.6475,0.4105,0.0117]]},"the field around a magnet can be modeled by the dipole model":{"p":4,"r":[[0.3661,0.5485,0.502,0.0117],[0.1319,0.5636,0.041,0.0117]]},"the 5 dof pose of a spherical magnet is characterized by the parameters x y z θ φ":{"p":4,"r":[[0.7405,0.7843,0.1277,0.0117],[0.1319,0.7993,0.4331,0.0118]]},"collects the background magnetic field at each sensor for 10 seconds without the magnetic objects":{"p":7,"r":[[0.1319,0.2,0.7059,0.0117]]},"magdesk combines the 3 axis sensor readings from an array of n magnetometers":{"p":5,"r":[[0.1481,0.6641,0.5541,0.0117]]},"generates an optimal magnet pose that minimizes the differences between the readings and the dipole model":{"p":5,"r":[[0.3808,0.7396,0.4874,0.0117],[0.1319,0.7547,0.622,0.0117]]},"the solver uses the pose in the previous cycle as the seed point":{"p":7,"r":[[0.5397,0.7102,0.3285,0.0117],[0.1319,0.7253,0.2131,0.0117]]},"magdesk tracks the movements of permanent magnets by sensing the spatial distribution of the induced magnetic flux density near the table surface":{"p":4,"r":[[0.1319,0.5334,0.7363,0.0117],[0.1319,0.5485,0.2302,0.0117]]},"the tracking performance deteriorates when the magnet is higher as the field of a dipole degrades with the cube of the distance":{"p":5,"r":[[0.4387,0.7849,0.4298,0.0117],[0.1319,0.8,0.669,0.0117]]},"the delay resulting from the moving average would degrade tracking performance when the magnet moves fast":{"p":8,"r":[[0.6799,0.2264,0.1883,0.0117],[0.1319,0.2415,0.5503,0.0117]]},"the magnetic field distributions surrounding the magnets overlap and disturb each other when two magnets are in close proximity":{"p":13,"r":[[0.3582,0.4805,0.51,0.0117],[0.1319,0.4956,0.3522,0.0117]]},"the measurement noise of the kalman filter is updated based on the estimated average tracking error":{"p":8,"r":[[0.27,0.3321,0.5982,0.0118],[0.1319,0.3472,0.0942,0.0117]]},"the filter decreases the average position error by 56 2 and orientation error by 51 3 across all heights":{"p":10,"r":[[0.6642,0.6637,0.204,0.0117],[0.1319,0.6788,0.4649,0.0117]]},"the window size of the averaging filter is updated based on the estimated magnet speed and average measurement error":{"p":8,"r":[[0.3302,0.4075,0.538,0.0117],[0.1319,0.4226,0.268,0.0117]]},"the window size is capped at 0 5 sec to limit the maximum delay":{"p":8,"r":[[0.4396,0.4226,0.4303,0.0117]]},"below 300 mm the larger position errors for 500 mm s speed are mainly attributed to the delay resulting from the 32 1 hz update rate":{"p":12,"r":[[0.5425,0.6555,0.3257,0.0117],[0.1319,0.6706,0.5783,0.0117]]},"this alternative solver accepts the poses from both magnets as seed points and predicts two sets of 5 dof position and orientation information":{"p":13,"r":[[0.6369,0.7673,0.2312,0.0117],[0.1319,0.7824,0.7388,0.0117]]},"the analysis was reexecuted with the new solver using the readings from the entire magnetometer array":{"p":13,"r":[[0.1314,0.7975,0.7113,0.0117]]},"the solver achieves average positional accuracy of 11 18 mm even if the two magnets are as close as 30 mm apart":{"p":14,"r":[[0.435,0.678,0.4336,0.0117],[0.1319,0.6931,0.6062,0.0118]]},"the threshold is set to 400 mm for 5 8 magnets":{"p":14,"r":[[0.7174,0.7233,0.1508,0.0117],[0.1315,0.7384,0.1711,0.0117]]},"to compensate for inaccurate prediction when the signaltonoise ratio snr between measured magnetic fields and sensor noise is low magdesk implements a filtering pipeline on top of the analytical solver":{"p":7,"r":[[0.356,0.7827,0.5131,0.0117],[0.1319,0.7978,0.7363,0.0117],[0.1319,0.8128,0.1586,0.0117]]},"a fixed set of parameters for the kalman and averaging filter is suboptimal as the expected prediction error varies with tracking heights magnet sizes and estimated speeds":{"p":8,"r":[[0.6024,0.1509,0.2658,0.0117],[0.1319,0.166,0.7363,0.0117],[0.1319,0.1811,0.1153,0.0117]]},"the maximum position error peaks at around 80 mm separation which roughly corresponds to the 100 mm spacing between adjacent magnetometers":{"p":13,"r":[[0.5249,0.6767,0.3432,0.0117],[0.1319,0.6918,0.6346,0.0117]]},"the solver achieves average positional and orientational accuracy of 11 18 mm and 2 54 deg respectively even if the two magnets are as close as 30 mm apart":{"p":14,"r":[[0.435,0.678,0.4336,0.0117],[0.1319,0.6931,0.6062,0.0118]]},"magdesk adopts an adaptive filtering pipeline":{"p":8,"r":[[0.7585,0.2415,0.1096,0.0117],[0.1319,0.2566,0.1944,0.0118]]},"a combined solver was implemented that automatically switches between the two types of solvers when a threshold distance is crossed":{"p":14,"r":[[0.5451,0.7082,0.3258,0.0118],[0.1319,0.7233,0.5814,0.0117]]},"the maximum trackable height reaches 600 mm while maintaining stable and continuous tracking":{"p":10,"r":[[0.8419,0.6939,0.0263,0.0117],[0.1319,0.709,0.626,0.0117]]},"the results indicate that the maximum trackable height increases with the magnet size with the largest 1 magnet achieving a 700 mm range":{"p":13,"r":[[0.3882,0.2717,0.48,0.0117],[0.1319,0.2868,0.4343,0.0117]]},"a 112 magnetometer array placed underneath a regular table enabling a large sensing volume of 1750 mm l 950 mm w 600 mm h":{"p":1,"r":[[0.4081,0.6792,0.46,0.0117],[0.1319,0.6943,0.435,0.0118]]},"one rotation speed 60 deg s which corresponds to turning a dial was evaluated":{"p":11,"r":[[0.6821,0.7094,0.1879,0.0118],[0.1313,0.7245,0.3539,0.0117]]},"the same magnet incurs a larger error at higher heights above the table as the snr decreases":{"p":8,"r":[[0.2512,0.1811,0.6194,0.0117]]},"magdesk s current implementation uses a 32 1 hz sampling rate to optimize for lower measurement noise and higher tracking accuracy":{"p":23,"r":[[0.6395,0.7975,0.2286,0.0117],[0.1319,0.8126,0.6705,0.0117]]},"while the earth s magnetic field is relatively stable minor natural fluctuations do occur on the time scales of days and weeks and thus periodic calibration is needed":{"p":7,"r":[[0.5663,0.2151,0.3023,0.0117],[0.1319,0.2302,0.7363,0.0117],[0.1319,0.2453,0.0671,0.0117]]},"figure 10 indicates that the maximum trackable height and the average accuracy at each height decrease with sparser array densities":{"p":15,"r":[[0.2892,0.7846,0.5789,0.0117],[0.1319,0.7997,0.2885,0.0117]]},"the maximum trackable height increases with the magnet size with the largest 1 magnet achieving a 700 mm range":{"p":13,"r":[[0.5485,0.2717,0.3197,0.0117],[0.1319,0.2868,0.4343,0.0117]]},"the maximum trackable height and the average accuracy at each height decrease with sparser array densities":{"p":15,"r":[[0.4464,0.7846,0.4218,0.0117],[0.1319,0.7997,0.2885,0.0117]]},"compared with prior works that explored 3d tracking of permanent magnets magdesk provides a longer sensing range and higher tracking accuracy":{"p":10,"r":[[0.1766,0.7392,0.6916,0.0117],[0.1319,0.7543,0.352,0.0117]]},"its tracking capabilities are limited to nearsurface within 50mm of the display":{"p":4,"r":[[0.7161,0.1358,0.1521,0.0117],[0.1319,0.1509,0.388,0.0117]]},"the tracking resolution is fundamentally limited by the sensor density making extending up to desk or roomscale unrealistic":{"p":4,"r":[[0.7878,0.1811,0.0804,0.0117],[0.1319,0.1962,0.7388,0.0117]]}}};
+const PAPER_PAGES = {"pdf":"paper/paper.pdf","n":31,"w":612,"h":792,"sizes":[[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792]],"quotes":{"an interactive tabletop workspace for 3d object tracking utilizing passive magnets and an array of embedded magnetometers":{"p":1,"r":[[0.362,0.6033,0.5062,0.0123],[0.1319,0.6183,0.3485,0.0123]]},"the ability to precisely track objects in realtime expands the interaction space":{"p":1,"r":[[0.6839,0.3617,0.1847,0.0123],[0.1319,0.3768,0.4818,0.0123]]},"require a direct lineofsight los between the tracked device and sensors or markers":{"p":1,"r":[[0.807,0.4976,0.0611,0.0123],[0.1319,0.5127,0.5092,0.0123]]},"the estimated position accumulates errors over time":{"p":1,"r":[[0.846,0.5429,0.0216,0.0123],[0.1319,0.558,0.3271,0.0123]]},"gausssense and its subsequent works instrument the backside of touchscreen displays with an analog hallsensor grid":{"p":3,"r":[[0.1319,0.7971,0.7363,0.0123],[0.1319,0.8122,0.2631,0.0123]]},"an alternative tracking modality is desired that is accurate stable and requires minimum instrumentation":{"p":1,"r":[[0.7185,0.5731,0.1497,0.0123],[0.1319,0.5882,0.7388,0.0123]]},"challenges associated with passive magnetic approaches including achieving longrange capabilities and system scalability":{"p":4,"r":[[0.3896,0.2562,0.4813,0.0123],[0.1319,0.2713,0.3228,0.0123]]},"compared with prior works that explored 3d tracking of permanent magnets magdesk provides a longer range":{"p":10,"r":[[0.1766,0.7387,0.6916,0.0123],[0.1319,0.7538,0.1506,0.0123]]},"magdesk uses a novel approach to dynamically adjust the position and number of magnetometers used":{"p":4,"r":[[0.3149,0.2864,0.5533,0.0123],[0.1319,0.3014,0.1354,0.0123]]},"112 lowcost magnetometers mlx90393 underneath the surface":{"p":6,"r":[[0.6702,0.6319,0.1998,0.0123],[0.1319,0.647,0.4105,0.0123]]},"the field around a magnet can be modeled by the dipole model":{"p":4,"r":[[0.3661,0.5481,0.502,0.0123],[0.1319,0.5631,0.041,0.0123]]},"the 5 dof pose of a spherical magnet is characterized by the parameters x y z θ φ":{"p":4,"r":[[0.7405,0.7838,0.1277,0.0123],[0.1319,0.7986,0.4331,0.0125]]},"collects the background magnetic field at each sensor for 10 seconds without the magnetic objects":{"p":7,"r":[[0.1319,0.1996,0.7059,0.0123]]},"magdesk combines the 3 axis sensor readings from an array of n magnetometers":{"p":5,"r":[[0.1481,0.6637,0.5541,0.0123]]},"generates an optimal magnet pose that minimizes the differences between the readings and the dipole model":{"p":5,"r":[[0.3808,0.7392,0.4874,0.0123],[0.1319,0.7543,0.622,0.0123]]},"the solver uses the pose in the previous cycle as the seed point":{"p":7,"r":[[0.5397,0.7098,0.3285,0.0123],[0.1319,0.7249,0.2131,0.0123]]},"magdesk tracks the movements of permanent magnets by sensing the spatial distribution of the induced magnetic flux density near the table surface":{"p":4,"r":[[0.1319,0.533,0.7363,0.0123],[0.1319,0.5481,0.2302,0.0123]]},"the tracking performance deteriorates when the magnet is higher as the field of a dipole degrades with the cube of the distance":{"p":5,"r":[[0.4387,0.7844,0.4298,0.0123],[0.1319,0.7995,0.669,0.0123]]},"the delay resulting from the moving average would degrade tracking performance when the magnet moves fast":{"p":8,"r":[[0.6799,0.226,0.1883,0.0123],[0.1319,0.2411,0.5503,0.0123]]},"the magnetic field distributions surrounding the magnets overlap and disturb each other when two magnets are in close proximity":{"p":13,"r":[[0.3582,0.4801,0.51,0.0123],[0.1319,0.4952,0.3522,0.0123]]},"the measurement noise of the kalman filter is updated based on the estimated average tracking error":{"p":8,"r":[[0.27,0.3316,0.5982,0.0123],[0.1319,0.3467,0.0942,0.0123]]},"the filter decreases the average position error by 56 2 and orientation error by 51 3 across all heights":{"p":10,"r":[[0.6642,0.6632,0.204,0.0123],[0.1319,0.6783,0.4649,0.0123]]},"the window size of the averaging filter is updated based on the estimated magnet speed and average measurement error":{"p":8,"r":[[0.3302,0.4071,0.538,0.0123],[0.1319,0.4222,0.268,0.0129]]},"the window size is capped at 0 5 sec to limit the maximum delay":{"p":8,"r":[[0.4396,0.4222,0.4303,0.0123]]},"below 300 mm the larger position errors for 500 mm s speed are mainly attributed to the delay resulting from the 32 1 hz update rate":{"p":12,"r":[[0.5425,0.6551,0.3257,0.0123],[0.1319,0.6702,0.5783,0.0123]]},"this alternative solver accepts the poses from both magnets as seed points and predicts two sets of 5 dof position and orientation information":{"p":13,"r":[[0.6369,0.7669,0.2312,0.0123],[0.1319,0.782,0.7388,0.0123]]},"the analysis was reexecuted with the new solver using the readings from the entire magnetometer array":{"p":13,"r":[[0.1314,0.7971,0.7113,0.0123]]},"the solver achieves average positional accuracy of 11 18 mm even if the two magnets are as close as 30 mm apart":{"p":14,"r":[[0.435,0.6776,0.4336,0.0123],[0.1319,0.6927,0.6062,0.0123]]},"the threshold is set to 400 mm for 5 8 magnets":{"p":14,"r":[[0.7174,0.7229,0.1508,0.0123],[0.1315,0.738,0.1711,0.0123]]},"to compensate for inaccurate prediction when the signaltonoise ratio snr between measured magnetic fields and sensor noise is low magdesk implements a filtering pipeline on top of the analytical solver":{"p":7,"r":[[0.356,0.7822,0.5131,0.0123],[0.1319,0.7973,0.7363,0.0123],[0.1319,0.8124,0.1586,0.0123]]},"a fixed set of parameters for the kalman and averaging filter is suboptimal as the expected prediction error varies with tracking heights magnet sizes and estimated speeds":{"p":8,"r":[[0.6024,0.1505,0.2658,0.0123],[0.1319,0.1656,0.7363,0.0123],[0.1319,0.1807,0.1153,0.0123]]},"the maximum position error peaks at around 80 mm separation which roughly corresponds to the 100 mm spacing between adjacent magnetometers":{"p":13,"r":[[0.5249,0.6763,0.3432,0.0123],[0.1319,0.6914,0.6346,0.0123]]},"the solver achieves average positional and orientational accuracy of 11 18 mm and 2 54 deg respectively even if the two magnets are as close as 30 mm apart":{"p":14,"r":[[0.435,0.6776,0.4336,0.0123],[0.1319,0.6927,0.6062,0.0123]]},"magdesk adopts an adaptive filtering pipeline":{"p":8,"r":[[0.7585,0.2411,0.1096,0.0123],[0.1319,0.2562,0.1944,0.0123]]},"a combined solver was implemented that automatically switches between the two types of solvers when a threshold distance is crossed":{"p":14,"r":[[0.5451,0.7078,0.3258,0.0123],[0.1319,0.7229,0.5814,0.0123]]},"the maximum trackable height reaches 600 mm while maintaining stable and continuous tracking":{"p":10,"r":[[0.8419,0.6934,0.0263,0.0123],[0.1319,0.7085,0.626,0.0123]]},"the results indicate that the maximum trackable height increases with the magnet size with the largest 1 magnet achieving a 700 mm range":{"p":13,"r":[[0.3882,0.2713,0.48,0.0123],[0.1319,0.2864,0.4343,0.0123]]},"a 112 magnetometer array placed underneath a regular table enabling a large sensing volume of 1750 mm l 950 mm w 600 mm h":{"p":1,"r":[[0.4081,0.6787,0.46,0.0123],[0.1319,0.6938,0.435,0.0123]]},"one rotation speed 60 deg s which corresponds to turning a dial was evaluated":{"p":11,"r":[[0.6821,0.709,0.1879,0.0123],[0.1313,0.7241,0.3539,0.0123]]},"the same magnet incurs a larger error at higher heights above the table as the snr decreases":{"p":8,"r":[[0.2512,0.1807,0.6194,0.0123]]},"magdesk s current implementation uses a 32 1 hz sampling rate to optimize for lower measurement noise and higher tracking accuracy":{"p":23,"r":[[0.6395,0.7971,0.2286,0.0123],[0.1319,0.8122,0.6705,0.0123]]},"while the earth s magnetic field is relatively stable minor natural fluctuations do occur on the time scales of days and weeks and thus periodic calibration is needed":{"p":7,"r":[[0.5663,0.2146,0.3023,0.0123],[0.1319,0.2297,0.7363,0.0123],[0.1319,0.2448,0.0671,0.0123]]},"figure 10 indicates that the maximum trackable height and the average accuracy at each height decrease with sparser array densities":{"p":15,"r":[[0.2892,0.7842,0.5789,0.0123],[0.1319,0.7993,0.2885,0.0123]]},"the maximum trackable height increases with the magnet size with the largest 1 magnet achieving a 700 mm range":{"p":13,"r":[[0.5485,0.2713,0.3197,0.0123],[0.1319,0.2864,0.4343,0.0123]]},"the maximum trackable height and the average accuracy at each height decrease with sparser array densities":{"p":15,"r":[[0.4464,0.7842,0.4218,0.0123],[0.1319,0.7993,0.2885,0.0123]]},"compared with prior works that explored 3d tracking of permanent magnets magdesk provides a longer sensing range and higher tracking accuracy":{"p":10,"r":[[0.1766,0.7387,0.6916,0.0123],[0.1319,0.7538,0.352,0.0123]]},"its tracking capabilities are limited to nearsurface within 50mm of the display":{"p":4,"r":[[0.7161,0.1354,0.1521,0.0123],[0.1319,0.1505,0.388,0.0123]]},"the tracking resolution is fundamentally limited by the sensor density making extending up to desk or roomscale unrealistic":{"p":4,"r":[[0.7878,0.1807,0.0804,0.0123],[0.1319,0.1958,0.7388,0.0123]]}}};
 PAPER_PAGES.pages = ["paper/p01.jpg","paper/p02.jpg","paper/p03.jpg","paper/p04.jpg","paper/p05.jpg","paper/p06.jpg","paper/p07.jpg","paper/p08.jpg","paper/p09.jpg","paper/p10.jpg","paper/p11.jpg","paper/p12.jpg","paper/p13.jpg","paper/p14.jpg","paper/p15.jpg","paper/p16.jpg","paper/p17.jpg","paper/p18.jpg","paper/p19.jpg","paper/p20.jpg","paper/p21.jpg","paper/p22.jpg","paper/p23.jpg","paper/p24.jpg","paper/p25.jpg","paper/p26.jpg","paper/p27.jpg","paper/p28.jpg","paper/p29.jpg","paper/p30.jpg","paper/p31.jpg"];
 // ================================================================ the windows a model names
 // A page's window (panel[name]) is a function that draws it, or one of the
@@ -11925,7 +11927,56 @@ const PCHIP = { x: 1822, y: 26, w: 60, h: 78 }; // the chip's place on the stage
 const pchip = document.getElementById("pchip"), preader = document.getElementById("preader"), pveil = document.getElementById("pveil");
 const prb = preader.querySelector(".prb"), prz = preader.querySelector(".prz");
 const P_FIT = 880, P_READ = 1560; // a page's width in the reader: the whole page, or wide enough to read a column
-let ptitle = null, pOpen = false, pZoom = false, pDivs = null;
+const pr3 = preader.querySelector(".pr3");
+let ptitle = null, pOpen = false, pZoom = 1, pDivs = null;
+const PDF_JS = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/";
+let pDocument;
+const pVisible = new Set(), pRenders = new Map();
+
+function paperDocument() {
+  if (!pDocument) pDocument = import(PDF_JS + "pdf.min.mjs").then(pdfjs => {
+    pdfjs.GlobalWorkerOptions.workerSrc = PDF_JS + "pdf.worker.min.mjs";
+    return pdfjs.getDocument(new URL(PAPER.pdf, document.baseURI).href).promise;
+  });
+  return pDocument;
+}
+
+function paperRelease(d) {
+  pRenders.get(d)?.task?.cancel();
+  pRenders.delete(d);
+  d.querySelector("canvas")?.remove();
+}
+
+// Keep a bitmap only for pages in view. A completed draw replaces the preview
+// (or the previous zoom) only if the reader still wants that page and scale.
+async function paperDraw(d) {
+  if (!pOpen) return;
+  const width = Math.ceil(Math.max(d.clientWidth * pZoom, d.getBoundingClientRect().width) * devicePixelRatio);
+  if (pRenders.get(d)?.width === width) return;
+  pRenders.get(d)?.task?.cancel();
+  const job = { width };
+  pRenders.set(d, job);
+  try {
+    const doc = await paperDocument();
+    if (pRenders.get(d) !== job) return;
+    const page = await doc.getPage(Number(d.dataset.page));
+    if (pRenders.get(d) !== job) return;
+    const viewport = page.getViewport({ scale: width / page.getViewport({ scale: 1 }).width });
+    const canvas = document.createElement("canvas");
+    canvas.width = width;
+    canvas.height = Math.ceil(viewport.height);
+    canvas.setAttribute("aria-hidden", "true");
+    job.task = page.render({ canvasContext: canvas.getContext("2d"), viewport });
+    await job.task.promise;
+    if (pRenders.get(d) !== job) return;
+    d.querySelector("canvas")?.remove();
+    d.querySelector("img").after(canvas);
+  } catch (error) {
+    if (pRenders.get(d) !== job) return;
+    paperRelease(d);
+    console.warn("Using the paper preview:", error.message);
+  }
+}
 // a sentence's words as tools/lib/quote.mjs reads them (tools/paper.mjs, keyOf): the key it is found under
 const pKey = (s) => (s.normalize("NFKC").replace(/­/g, "").replace(/(?<=\p{L})[-‐‑](?=\p{L})/gu, "").replace(/\[\s*\d+(?:\s*[,–-]\s*\d+)*\s*\]/g, " ").toLowerCase().match(/[\p{L}\p{N}]+/gu) || []).join(" ");
 const pMoves = () => !reduce && !(navigator.webdriver && !(window.__sw || {}).fly);
@@ -11933,13 +11984,37 @@ const P_EASE = "cubic-bezier(.22, 1, .36, 1)";
 
 function paperBuild() {
   if (pDivs) return;
+  const observer = PAPER.pdf && typeof IntersectionObserver !== "undefined" && new IntersectionObserver(entries => {
+    for (const { target, isIntersecting } of entries) {
+      if (isIntersecting && pOpen) { pVisible.add(target); paperDraw(target); }
+      else { pVisible.delete(target); paperRelease(target); }
+    }
+  }, { root: prb });
   pDivs = PAPER.pages.map((src, i) => {
     const d = document.createElement("div"), im = document.createElement("img"), [w, h] = (PAPER.sizes && PAPER.sizes[i]) || [PAPER.w, PAPER.h];
     d.className = "pp"; d.style.aspectRatio = `${w} / ${h}`; im.alt = `The paper, page ${i + 1}`; im.loading = "lazy"; im.decoding = "async"; im.src = src;
-    d.appendChild(im); prb.appendChild(d); return d;
+    d.dataset.page = i + 1;
+    d.appendChild(im); prb.appendChild(d);
+    if (observer) observer.observe(d);
+    return d;
   });
 }
-function paperZoom(z) { pZoom = z; prb.style.setProperty("--pw", (z ? P_READ : P_FIT) + "px"); prz.textContent = z ? "Whole page" : "Zoom in"; prz.setAttribute("aria-pressed", String(z)); }
+function paperZoom(z) {
+  pZoom = z;
+  prb.style.setProperty("--paper-zoom", z);
+  prz.textContent = z === 1 ? "Zoom in" : "Whole page";
+  prz.setAttribute("aria-pressed", String(z !== 1));
+  pr3.setAttribute("aria-pressed", String(z === 3));
+  for (const d of pVisible) paperDraw(d);
+}
+
+// Page and reader rectangles share the deck transform. Scroll distances are in
+// the reader's own CSS pixels even when the whole stage is scaled to the window.
+function paperAim(d, x, y, anchor = 0.5) {
+  const page = d.getBoundingClientRect(), view = prb.getBoundingClientRect(), scale = view.width / prb.offsetWidth;
+  prb.scrollLeft += (page.left + page.width * x - view.left) / scale - prb.clientWidth / 2;
+  prb.scrollTop += (page.top + page.height * y - view.top) / scale - prb.clientHeight * anchor;
+}
 // the reader's box as it starts from, or ends at, the chip
 const paperFromChip = () => `translate(${PCHIP.x - preader.offsetLeft}px, ${PCHIP.y - preader.offsetTop}px) scale(${PCHIP.w / preader.offsetWidth}, ${PCHIP.h / preader.offsetHeight})`;
 // open the paper: at a sentence's passage (its key, and the source the page gives it), or at its first page
@@ -11948,25 +12023,23 @@ function paperOpen(key, src) {
   paperBuild();
   const at = key ? PAPER.quotes[key] : null;
   for (const x of prb.querySelectorAll(".phl")) x.remove();
-  paperZoom(!!at);
   preader.querySelector(".prs").textContent = at ? `${src ? src + " · " : ""}page ${at.p + 1} of ${PAPER.n}` : `${PAPER.n} pages`;
   const was = pOpen; pOpen = true;
   preader.hidden = false; pveil.hidden = false; pchip.classList.add("gone");
-  let first = null;
+  paperZoom(at ? P_READ / P_FIT : 1);
   if (at) for (const [p, rs] of [[at.p, at.r], ...Object.entries(at.more || {})]) for (const r of rs) {
     const m = document.createElement("i"); m.className = "phl";
     m.style.cssText = `left:${(r[0] * 100).toFixed(2)}%;top:${(r[1] * 100).toFixed(2)}%;width:${(r[2] * 100).toFixed(2)}%;height:${(r[3] * 100).toFixed(2)}%`;
-    pDivs[+p].appendChild(m); if (!first) first = m;
+    pDivs[+p].appendChild(m);
   }
   if (at) {
     // the passage in the reader's middle: its lines on its first page
     const d = pDivs[at.p], x0 = Math.min(...at.r.map((r) => r[0])), x1 = Math.max(...at.r.map((r) => r[0] + r[2])), y0 = Math.min(...at.r.map((r) => r[1])), y1 = Math.max(...at.r.map((r) => r[1] + r[3]));
-    prb.scrollLeft = d.offsetLeft + ((x0 + x1) / 2) * d.offsetWidth - prb.clientWidth / 2;
     // (a figure's caption stands under it, a table's or an algorithm's title over it: the caption low or high in the
     // reader, so that what it names is in view with it; the user, 2026-11-15 20:40Z: a figure's reference opens the
     // paper at the figure, as a sentence's does at the sentence)
     const cap = /^fig/i.test(src || "") ? 0.86 : /^(table|alg)/i.test(src || "") ? 0.14 : 0.5;
-    prb.scrollTop = d.offsetTop + ((y0 + y1) / 2) * d.offsetHeight - prb.clientHeight * cap;
+    paperAim(d, (x0 + x1) / 2, (y0 + y1) / 2, cap);
   } else { prb.scrollLeft = 0; prb.scrollTop = 0; }
   if (!was && pMoves()) {
     preader.animate([{ transform: paperFromChip(), opacity: 0.4 }, { transform: "none", opacity: 1 }], { duration: 480, easing: P_EASE });
@@ -12051,13 +12124,16 @@ if (PAPER) {
   pchip.addEventListener("click", (e) => { e.stopPropagation(); paperOpen(null); });
   pveil.addEventListener("click", (e) => { e.stopPropagation(); paperClose(); });
   preader.querySelector(".prx").addEventListener("click", (e) => { e.stopPropagation(); paperClose(); });
-  prz.addEventListener("click", (e) => {
-    e.stopPropagation();
-    // the same point of the paper stays in the reader's middle
-    const w0 = pZoom ? P_READ : P_FIT, cx = (prb.scrollLeft + prb.clientWidth / 2) / prb.scrollWidth, cy = (prb.scrollTop + prb.clientHeight / 2) / prb.scrollHeight;
-    paperZoom(!pZoom);
-    if (w0) { prb.scrollLeft = cx * prb.scrollWidth - prb.clientWidth / 2; prb.scrollTop = cy * prb.scrollHeight - prb.clientHeight / 2; }
-  });
+  function zoomAtCenter(z) {
+    const view = prb.getBoundingClientRect(), cx = view.left + view.width / 2, cy = view.top + view.height / 2;
+    const d = pDivs.find(el => el.getBoundingClientRect().bottom >= cy) || pDivs.at(-1);
+    const box = d.getBoundingClientRect(), x = (cx - box.left) / box.width, y = (cy - box.top) / box.height;
+    paperZoom(z);
+    paperAim(d, x, y);
+  }
+  prz.addEventListener("click", () => zoomAtCenter(pZoom === 1 ? P_READ / P_FIT : 1));
+  pr3.addEventListener("click", () => zoomAtCenter(pZoom === 3 ? 1 : 3));
+  addEventListener("resize", () => { for (const d of pVisible) paperDraw(d); });
   // the reader keeps its own pointer, wheel and click: the page under it does not turn, and its scene is not dragged
   for (const el of [preader, pveil, pchip]) for (const t of ["pointerdown", "pointermove", "pointerup", "wheel", "click", "touchstart"]) el.addEventListener(t, (e) => e.stopPropagation(), { passive: true });
   // Escape closes it; while it is open the keys are the reader's (they scroll it), not the deck's
@@ -15392,7 +15468,7 @@ const FB_H2C = "https://cdn.jsdelivr.net/npm/html2canvas-pro@1.5.8/dist/html2can
 const PAGE_THUMBS = {"about":"thumbs/about.jpg","all":"thumbs/all.jpg","c1":"thumbs/c1.jpg","c2":"thumbs/c2.jpg","c3":"thumbs/c3.jpg","demo":"thumbs/demo.jpg","exp-ablation":"thumbs/exp-ablation.jpg","exp-array":"thumbs/exp-array.jpg","exp-general":"thumbs/exp-general.jpg","exp-kg":"thumbs/exp-kg.jpg","exp-kg2":"thumbs/exp-kg2.jpg","exp-physics":"thumbs/exp-physics.jpg","exp-related":"thumbs/exp-related.jpg","exp-world":"thumbs/exp-world.jpg","explore":"thumbs/explore.jpg","gap":"thumbs/gap.jpg","how":"thumbs/how.jpg","idea":"thumbs/idea.jpg","inuse":"thumbs/inuse.jpg","level-1":"thumbs/level-1.jpg","motivation":"thumbs/motivation.jpg","open":"thumbs/open.jpg","s1":"thumbs/s1.jpg","s2":"thumbs/s2.jpg","s3":"thumbs/s3.jpg","see":"thumbs/see.jpg","sense2sim":"thumbs/sense2sim.jpg","sim-real":"thumbs/sim-real.jpg","start-2":"thumbs/start-2.jpg","start":"thumbs/start.jpg","terms":"thumbs/terms.jpg","title":"thumbs/title.jpg","use":"thumbs/use.jpg","who":"thumbs/who.jpg"};
 // what each answer says it came from: the simulation (its repository's name, Sense2Sim-<paper>), the kit's version and
 // the kind of reader (as picked on the first page, or the default kind marked "not picked"); tools/site.mjs fills S2S_SITE
-const S2S_SITE = {"name":"Sense2Sim-MagDesk","kit":"6.0.0-alpha.91","title":"MagDesk: Interactive Tabletop Workspace Based on Passive Magnetic Tracking","url":"https://ambient-intelligence-lab-umich-eecs.github.io/Sense2Sim-MagDesk/","build":"20261201T121435","opening":true};
+const S2S_SITE = {"name":"Sense2Sim-MagDesk","kit":"6.0.0-alpha.93","title":"MagDesk: Interactive Tabletop Workspace Based on Passive Magnetic Tracking","url":"https://ambient-intelligence-lab-umich-eecs.github.io/Sense2Sim-MagDesk/","build":"20261201T215331","opening":true};
 const s2sSite = () => S2S_SITE.name || (location.pathname.match(/\/(Sense2Sim-[^/]+)\//) || [])[1] || document.title;
 // (with the page's build: a note names the very version it was written on, so a step moved since can be found; the owner, 2026-11-28)
 const s2sKit = () => [S2S_SITE.kit, S2S_SITE.build].filter(Boolean).join(" · ");
