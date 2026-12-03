@@ -1154,7 +1154,7 @@ body.nobar #dots { opacity: 0; pointer-events: none; }
 /* a Universe page of one view: what the view shows is what the page is for, said large under the title (the user, 2026-11-15 23:03Z) */
 :is(#exp-kg, #exp-kg2) .uvtext.one .uvwhy:not([hidden]) { display: grid; gap: 12px; font-size: 25px; line-height: 1.36; }
 :is(#exp-kg, #exp-kg2) .uvtext.one .uvwhy b { font: 800 40px/1.12 var(--font); letter-spacing: -0.01em; color: var(--uv-me); text-wrap: balance; }
-:is(#exp-kg, #exp-kg2) .uvcard { display: grid; gap: 8px; padding: 18px 22px 20px; border-radius: 18px; border: 1.5px solid var(--uv-line); background: var(--uv-glass); backdrop-filter: blur(12px); box-shadow: 0 20px 60px var(--uv-shadow); }
+:is(#exp-kg, #exp-kg2) .uvcard { display: grid; gap: 8px; padding: 18px 22px 20px; border-radius: 18px; border: 1.5px solid var(--uv-line); background: var(--uv-glass); backdrop-filter: blur(12px); box-shadow: 0 20px 60px var(--uv-shadow); will-change: transform; } /* (its own layer, always: drawn over the Universe's moving canvas with its backdrop blurred, the card was a layer of its own on one load and not on the next, and a label at a half pixel came out a row apart: alpha.96) */
 :is(#exp-kg, #exp-kg2) .uvcard .k { font: 600 17px/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--uv-me); }
 :is(#exp-kg, #exp-kg2) .uvcard .n { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 12px; row-gap: 4px; }
 :is(#exp-kg, #exp-kg2) .uvcard .n b { font: 800 30px/1.12 var(--font); color: var(--uv-ink); }
@@ -1474,6 +1474,10 @@ h1, h2 { font-family: var(--serif); font-weight: 600; letter-spacing: -.01em; }
 .turns .yt, .tabs .yt { display: inline-block; margin-right: 4px; padding: 3px 10px 4px; border-radius: 999px; background: var(--act); color: var(--bg); font: 700 17px/1.2 var(--font); vertical-align: .12em; white-space: nowrap; }
 .turns li:not(.now) .yt { display: none; }
 .slide .text .later { display: none !important; }
+/* the readouts before the first step: shown, dimmed, still read (alpha.95, AmI 2026-12-02); full once a step is done */
+.slide .text .ros, .slide .text .ros .ro b { transition: color .3s ease, border-color .3s ease; }
+.slide .text .ros.pre { border-style: dashed; }
+.slide .text .ros.pre .ro b { color: var(--ink-2); } /* (dimmed by its colour, not its opacity: the text keeps its contrast) */
 .allctl { align-self: flex-start; margin: -4px 0 16px 50px; padding: 2px 0; border: 0; background: none; font: 500 16px/1.2 var(--font); color: var(--ink-3); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .allctl:is(:hover, :focus-visible) { color: var(--act); outline: none; }
 .allctl.again { margin-top: -12px; } /* “Start again”, under “Show all controls”, kept in sight when that hides */
@@ -1972,7 +1976,7 @@ a.ppill.kb:is(:hover, :focus-visible) { background: color-mix(in srgb, var(--mea
     </div>
   </div>
   <div class="panel shown helped rowp" data-panel="solvers" style="left:780px;width:500px"><div class="pt"><span class="lc">Fig</span>. 9: sensors read<button type="button" class="tip" aria-label="How to read this window">i</button></div><canvas></canvas><div class="wtip tip-above" role="tooltip"><p><b>It shows</b> The sensors each one-magnet solver reads, as Fig. 9 draws them; the two-magnet solver reads them all; Table 3 under them.</p><p><b>How to read it</b> Dark dots: read; pale: not read; red: the magnets; framed: nearest the separation now; under them, the solver now and Table 3, mm.</p></div></div>
-  <div class="panel shown helped rowp" data-panel="pair" style="left:1300px;width:500px"><div class="pt">error by separation<button type="button" class="tip" aria-label="How to read this window">i</button></div><canvas></canvas><div class="wtip tip-above" role="tooltip"><p><b>It shows</b> The two-magnet solver keeps its error near 11 mm even 30 mm apart; the model's lies lower, its magnets moving slower.</p><p><b>How to read it</b> Solid: Fig. 9's one-magnet solver; dashes with dots: two-magnet and combined; gold dots: the model, the solver picked; dashed line: the 400 mm switch.</p></div></div>
+  <div class="panel shown helped rowp" data-panel="pair" style="left:1300px;width:500px"><div class="pt">error by separation<button type="button" class="tip" aria-label="How to read this window">i</button></div><canvas></canvas><div class="wtip tip-above" role="tooltip"><p><b>It shows</b> The two-magnet solver keeps its error near 11 mm even 30 mm apart; the model's lies lower, its magnets moving slower.</p><p><b>How to read it</b> Solid: Fig. 9's one-magnet solver; dashes with dots: two-magnet and combined; gold line: the model, the solver picked, its mean error at each separation (6 s of this page's moving pair, the same noise each time); gold ring: the separation now, at the error “Error now” shows, read off that line; dashed line: the 400 mm switch.</p></div></div>
   <div class="capsule"></div>
 </section>
 
@@ -1990,6 +1994,7 @@ a.ppill.kb:is(:hover, :focus-visible) { background: color-mix(in srgb, var(--mea
     <div class="controls">
       <button type="button" class="switch" data-ctl="auto" aria-pressed="true"><i></i>Auto move</button>
       <div class="choice" role="group" aria-label="Stylus magnet"><span>Stylus magnet</span><button type="button" class="pick" data-ctl="size" data-set="0" aria-pressed="false">1/2 in</button><button type="button" class="pick" data-ctl="size" data-set="1" aria-pressed="false">5/8 in</button><button type="button" class="pick" data-ctl="size" data-set="2" aria-pressed="true">3/4 in</button><button type="button" class="pick" data-ctl="size" data-set="3" aria-pressed="false">1 in</button></div>
+      <label class="slider"><span>Height</span><input type="range" data-ctl="height" min="1" max="45" step="1" value="1"><output data-val="height" data-fmt="{v} cm">undefined</output></label>
     </div>
     <div class="ros">
       <div class="ro est"><span>Error here <i class="pdot sim" role="img" title="simulated by the model" aria-label="simulated"></i></span><b data-ro="posErr">&ndash;</b></div>
@@ -2245,7 +2250,7 @@ a.ppill.kb:is(:hover, :focus-visible) { background: color-mix(in srgb, var(--mea
     </div>
     </details>
     <div class="ros">
-      <div class="ro est"><span>MagDesk, here <i class="pdot sim" role="img" title="simulated by the model" aria-label="simulated"></i></span><b data-ro="md">&ndash;</b></div>
+      <div class="ro est"><span><span class="more">MagDesk, here<button type="button" class="tip" aria-label="More">i</button><span class="tipbox" role="tooltip">Our simulation's position error at the magnet now. While it moves: the mean over the last 1.5&nbsp;s. Once it rests: 1&nbsp;s for the filter to settle, then the mean over the next 1.5&nbsp;s, held while it stays still (a still magnet's error drifts slowly about its mean).</span></span> <i class="pdot sim" role="img" title="simulated by the model" aria-label="simulated"></i></span><b data-ro="md">&ndash;</b></div>
       <div class="ro"><span>Taylor et al. [44], here <i class="pdot paper" role="img" title="measured by the authors" aria-label="paper"></i></span><b data-ro="tay">&ndash;</b></div>
       <div class="ro"><span>MagX [10], here <i class="pdot paper" role="img" title="measured by the authors" aria-label="paper"></i></span><b data-ro="magx">&ndash;</b></div>
       <div class="ro"><span>GaussSense [31], here <i class="pdot paper" role="img" title="measured by the authors" aria-label="paper"></i></span><b data-ro="gs">&ndash;</b></div>
@@ -3726,6 +3731,33 @@ function evalPair(spec, opts = {}) {
   return out;
 }
 
+// The s3 page's curves (Linzhen, 2026-12-01: “When I pick a different solver, the error shown during interaction and the
+// curve look very different. And at the same distance, the error is very different each time.”): for each solver, this
+// test of Fig. 9 (evalPair) run as the page runs its pair: the page's tracker (a 5/8 in magnet's 300 mm radius and
+// 400 mm switch, Table 3; each frame seeded with the last poses), its pace (the page's magnets move 42 mm/s rms, this
+// test's 126 mm/s at pace 1), at every 10 mm from 30 to 520 mm the mean of three runs of 6 s, each run's noise seeded by
+// its seed and the separation (pairPage). The page draws
+// each solver's curve and reads its “Error now” off the same curve at the separation now, so the two agree and the same
+// separation always reads the same. Made by evalPair in Node and kept (V/scripts/s3-curves.mjs) so the page need not
+// wait 10 s; checks/model.mjs runs evalPair afresh at some of its points and holds them to it.
+const PAIR_PAGE = { seps: Array.from({ length: 50 }, (_, i) => 30 + 10 * i), seconds: 6, pace: 0.33, radius: 0.3, threshold: 0.4, reseed: true, seeds: [41, 42, 43] };
+// pairPage(spec, solver, seps) → each separation's mean position error (mm) over PAIR_PAGE's seeded runs
+function pairPage(spec, solver, seps = PAIR_PAGE.seps) {
+  const { seeds, ...o } = PAIR_PAGE, runs = seeds.map((seed) => evalPair(spec, { ...o, seps, solver, seed }).pos);
+  return seps.map((_, i) => runs.reduce((a, r) => a + r[i], 0) / runs.length);
+}
+// KEPT_PAIR begin
+const KEPT_PAIR = {"one":[25.18,29.88,30.13,34.78,38.81,53.94,49.65,51.05,61.04,58.47,53.47,49.39,54.25,51.93,53.3,57.4,15.26,12.81,9.74,13.28,8.76,9.71,9.37,10.69,8.47,5.48,10.19,5.57,6.17,7.66,6.51,3.8,4.8,4.13,3.12,4.32,3.51,3.42,4.11,3.72,3.04,3.04,3.65,3.05,3.07,2.79,3.25,2.99,3.35,3.41],"two":[2.94,2.86,3.08,2.98,3.01,3.12,2.71,2.7,2.86,2.75,3.07,2.82,2.92,2.8,2.95,2.72,2.81,2.85,2.92,2.83,2.9,2.96,2.73,2.92,2.96,2.86,2.91,2.79,2.95,2.7,2.81,2.93,2.96,2.8,2.9,2.9,2.82,2.83,2.74,2.9,3.05,2.78,2.88,2.76,2.89,2.69,3.02,2.83,2.73,2.9],"combined":[2.94,2.86,3.08,2.98,3.01,3.12,2.71,2.7,2.86,2.75,3.07,2.82,2.92,2.8,2.95,2.72,2.81,2.85,2.92,2.83,2.9,2.96,2.73,2.92,2.96,2.86,2.91,2.79,2.95,2.7,2.81,2.93,2.96,2.8,2.9,2.9,2.82,2.74,4.05,3.72,3.04,3.04,3.65,3.05,3.07,2.79,3.25,2.99,3.35,3.41]};
+// KEPT_PAIR end
+// pairCurve(solver) → [[separation mm, error mm], …], the kept curve of the page's pair; pairAt(solver, sep) → mm on it
+const pairCurve = (solver) => (KEPT_PAIR[solver] || []).map((y, i) => [PAIR_PAGE.seps[i], y]);
+function pairAt(solver, sep) {
+  const xs = PAIR_PAGE.seps, ys = KEPT_PAIR[solver]; if (!ys || !ys.length || sep == null || !isFinite(sep)) return null;
+  if (sep <= xs[0]) return ys[0]; if (sep >= xs[xs.length - 1]) return ys[ys.length - 1];
+  const i = Math.min(xs.length - 2, Math.floor((sep - xs[0]) / (xs[1] - xs[0]))), f = (sep - xs[i]) / (xs[i + 1] - xs[i]);
+  return ys[i] + f * (ys[i + 1] - ys[i]);
+}
+
 // The preparation tables the model made under the paper's conditions (prepare() with its defaults, run in Node
 // by part chain and kept so a page need not wait 2 s for them; checks/model.mjs runs prepare() afresh and holds
 // them to it). Keyed as prepare() keys its runs.
@@ -3735,7 +3767,7 @@ const KEPT_TABLES = {
   "[\"three4\",0.0000011,32.1,0.03,null,null,160,5,0.1,{\"offset\":0.0025,\"turn\":0.012217304763960306,\"seed\":3107613}]": { h: [0.05,0.1,0.15,0.2,0.25,0.3,0.35,0.4,0.45,0.5,0.55,0.6,0.65,0.7], pos: [2.504891352889005,2.5516999416538426,2.9402310101191356,4.2197970611556865,7.102610711402901,12.023126542290063,19.169840300824696,30.638386865135764,43.862427604741086,59.94850461797906,77.59858560498273,92.92238077979395,114.3187831437248,147.68259798527413], ang: [0.7151083884415159,0.765729681477484,0.9209264662635761,1.2884290504769322,1.7680976534270392,2.5256746823799507,3.6610945260681143,4.958983457541044,6.8096059834015445,8.32025447209053,10.389372667506196,13.260181028573664,15.280602274171116,17.050162805088775], tested: 0.6 },
   "[\"one\",0.0000011,32.1,0.03,null,null,160,5,0.1,{\"offset\":0.0025,\"turn\":0.012217304763960306,\"seed\":3107613}]": { h: [0.05,0.1,0.15,0.2,0.25,0.3,0.35,0.4,0.45,0.5,0.55,0.6,0.65,0.7,0.75,0.8], pos: [2.5015465953162597,2.5092640638247863,2.5874988086235335,2.8226933301841113,3.693456044058754,5.428334642464438,8.255051697880608,12.960454465717751,18.58665107845883,25.81533219776491,36.39356235653168,48.4929021692147,65.21344699212908,78.3361619510371,92.26230879298544,124.89569611841553], ang: [0.7045580443353379,0.7160296754837557,0.7439591896751194,0.823343666626197,0.9576251610425072,1.2201084801807172,1.657248063799092,2.154883694859154,2.919088029774831,3.533124315566739,4.582938865125784,5.8197073145950045,6.992834206196926,8.453539045176273,9.362194040330014,11.778384412123149], tested: 0.7 },
 };
-return { gauss, constants, sensorGrid, TEST_POINTS, TEST_POLES, PERIM, pathAt, seedPosition, pole, angles, fieldAt, solvePoses, errAt, createTracker, keptKey, keptTable, prepare, evalHeight, evalPair };
+return { gauss, constants, sensorGrid, TEST_POINTS, TEST_POLES, PERIM, pathAt, seedPosition, pole, angles, fieldAt, solvePoses, errAt, createTracker, keptKey, keptTable, prepare, evalHeight, evalPair, PAIR_PAGE, pairPage, KEPT_PAIR, pairCurve, pairAt };
 })();
 // ================================================================ 2-D drawing (the small windows)
 function line(g, x0, y0, x1, y1, col, w = 2, dash) { g.save(); g.strokeStyle = col; g.lineWidth = w; if (dash) g.setLineDash(dash); g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke(); g.restore(); }
@@ -5853,11 +5885,39 @@ MD.devicePts = () => [...MD.deskPts(6, MD.T + MD.LEGS), [MD.PC[0] + 14, MD.FLOOR
 // (S.stylusHand, 0–1): the shared library's right hand (HUM-hand_right_short), as a pen is held: its index finger on
 // the stem, its tip just behind the cage, the stem in the web between the thumb and the index and its end out over
 // the knuckles, the back of the hand up and to the stem's right, the other fingers curled under (assumed).
-MD.PEN_POSE = { index: [0.4, 0.8, 0.5], middle: [0.95, 1.2, 0.8], ring: [1.4, 1.55, 1.05], pinky: [1.45, 1.55, 1.05], thumb: [0.5, 0.4, 0.3] }; // the index over the stem, the middle finger and the thumb under it, the others curled
+// (Linzhen, 2026-12-01, note 3: “most of the time, the pen is held strangely by the hands”: the index tip 2.7 cm off the
+// stem, the thumb on the far side, the hand flipped over as the stem passed upright. Now a tripod grip, as Fig. 11 b-1
+// draws it: the stem between the thumb and the index, resting on the middle finger, each tip 1.2–1.5 cm from the stem's
+// axis round it, its end in the web; the back of the hand up (11–46° from up), the wrist low and toward the writer.
+// The pose and MD.PEN fitted to those measures, on the library hand's skin, for an upright pen and pens 30° and 55° over;
+// V/scripts/optgrip.mjs.)
+MD.PEN_POSE = { index: [0.5, 0.55, 0.66], middle: [0.89, 0.27, 0.78], ring: [1.3, 1.5, 1], pinky: [1.35, 1.5, 1], thumb: [0.83, -0.3, -0.3] }; // the index over the stem, the thumb at its side, the middle finger under it, the others curled
 // where the hand holds it: its index tip `along` cm behind the magnet's centre, `lift` cm off the stem's axis on the back
-// of the hand's side; the back of the hand turned `roll` toward the stem's right; the finger dipping `tilt` to the stem
-MD.PEN = { along: 3.4, lift: 0.6, roll: 1.1, tilt: 0.2, side: 2.6 }; // (side: the stem in the web between the thumb and the index, its end out over the knuckles)
+// of the hand's side and `side` cm to its right; the back of the hand turned `roll` toward the stem's right; the finger
+// dipping `tilt` to the stem; the hand turned `twist` about the finger
+MD.PEN = { along: 5.5, lift: 1.19, roll: 0.06, tilt: 0.16, side: -0.45, twist: 0.19 }; // (the stem in the web between the thumb and the index; roll and twist in radians)
 MD.HAND = { id: "HUM-hand_right_short", length: 17 };
+// The hand on a pen (the stylus here; the test tool's rod, evidence/real.js; the Hall grid's pen, narrative/pages.js):
+// g, a group holding handModel(MD.HAND, MD.PEN_POSE, "index") (its origin the index fingertip, the finger +Y, the palm
+// −X, the thumb +Z), set on a pen whose axis runs T (a unit vector, toward its tip) through P (its magnet's centre) at
+// scale sc. H, the side of the pen the hand is on: up, square to the pen, and, as the pen stands upright, toward where
+// a right-handed writer's pen tip leans (MD.TIPWARD: away from them and to their left), so the hand never turns over
+// as a pen passes the vertical; R = T × H, the writer's right as they look along the pen.
+MD.TIPWARD = [-0.6, 0, -0.8];
+MD.gripPen = (g, T, P, sc = 1, Q = MD.PEN) => {
+  const V = (x, y, z) => new THREE.Vector3(x, y, z), D = V(...MD.TIPWARD);
+  const H = V(0, 1, 0).addScaledVector(T, -T.y).addScaledVector(D.addScaledVector(T, -D.dot(T)), 0.2);
+  if (H.lengthSq() < 1e-6) H.set(1, 0, 0).addScaledVector(T, -T.x);
+  H.normalize(); const R = V().crossVectors(T, H).normalize();
+  const side = Q.left ? -1 : 1, back = H.clone().multiplyScalar(Math.cos(Q.roll)).addScaledVector(R, side * Math.sin(Q.roll)).normalize();
+  const Y = T.clone().addScaledVector(back, -Q.tilt).normalize();
+  // (a left hand, the right one mirrored across its back: its back is its frame's −X)
+  const Z = V().crossVectors(back, Y).multiplyScalar(side).normalize(), X = V().crossVectors(Y, Z).normalize();
+  g.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(X, Y, Z));
+  if (Q.twist) g.quaternion.premultiply(new THREE.Quaternion().setFromAxisAngle(Y, Q.twist));
+  g.position.copy(P).addScaledVector(T, -Q.along * sc).addScaledVector(back, Q.lift * sc).addScaledVector(R, side * (Q.side || 0) * sc);
+  g.scale.setScalar(sc);
+};
 MD.magnetBlock = (k) => block({
   state: () => (k ? { magnet2: null, magnet2Pose: null } : { magnet: null, magnetPose: null, magnetAt: null, magnetU: null, magnetScale: null, stylus: null, stylusHand: 0 }),
   build(W) {
@@ -5906,17 +5966,7 @@ MD.magnetBlock = (k) => block({
     if (B.pen) {
       const ha = approach("md:pen", stylus && a > 0.01 ? S.stylusHand || 0 : 0, dt);
       B.pen.visible = ha > 0.01; B.pen.userData.hand.lib.setOpacity(ha);
-      if (ha > 0.01) {
-        const p = B.g.position, T = new THREE.Vector3(0, 1, 0).applyQuaternion(B.g.quaternion).normalize(), Q = MD.PEN;
-        const U = new THREE.Vector3(0, 1, 0).addScaledVector(T, -T.y); if (U.lengthSq() < 1e-4) U.set(0, 0, 1).addScaledVector(T, -T.z);
-        U.normalize(); const R = new THREE.Vector3().crossVectors(T, U).normalize();
-        const side = Q.left ? -1 : 1, back = U.clone().addScaledVector(R, side * Q.roll).normalize(), Y = T.clone().addScaledVector(back, -Q.tilt).normalize();
-        // (a left hand, the right one mirrored across its back: its back is its frame's −X)
-        const Z = new THREE.Vector3().crossVectors(back, Y).multiplyScalar(side).normalize(), X = new THREE.Vector3().crossVectors(Y, Z).normalize();
-        B.pen.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(X, Y, Z));
-        const at = p.clone().addScaledVector(T, -Q.along * sc).addScaledVector(back, Q.lift * sc).addScaledVector(R, side * (Q.side || 0) * sc);
-        B.pen.position.copy(at); B.pen.scale.setScalar(sc);
-      }
+      if (ha > 0.01) MD.gripPen(B.pen, new THREE.Vector3(0, 1, 0).applyQuaternion(B.g.quaternion).normalize(), B.g.position, sc);
     }
   },
 });
@@ -6157,6 +6207,50 @@ const L1_SIGMA = SPEC_V.sigmaB; // a sensor's noise, µT (assumed: physics/spec.
 const L1_G = SPEC_V.Gearth; // the background, the Earth's field, µT, the chain's frame (assumed: physics/spec.js)
 // a magnet's field at each sensor, µT, the chain's frame, the background taken away (Eq. 1; the template's kernel)
 const l1Field = (p, th, ph, m = L1_M) => FIELD_CHAIN.arrayField(L1_SENS, [{ p, u: FIELD_CHAIN.pole(th, ph), m }]).map((b) => [b[0] * 1e6, b[1] * 1e6, b[2] * 1e6]);
+
+// ---------------------------------------------------------------- a guide's ring on a thing that moves
+// (Linzhen, 2026-12-01, motivation step 1 and c2 step 1: “the highlight box not match the exact position of the thing you
+// want to highlight, have some delay”.) A line whose at is a label (lab:<key>) rings the label, beside the thing, and the
+// template glides the ring there in 0.6 s (css/deck.css, .guide-ring): round a thing that moves it trailed the thing
+// by that much, round its words and not the thing. At the line's step this sets its at, each frame, to the box the
+// thing is drawn in now (its visible meshes through the scene's camera, after the frame is drawn: PAGES[id].tick runs
+// just before the ring is placed, template/js/loop.js), and the ring follows with no glide; at any other step the
+// ring glides as before. at: the line's own (the content's, lab:<key>); things() → the THREE objects; pad: px round
+// them (the stage's 1920 × 1080).
+const L1_RV = new THREE.Vector3(), L1_RM = new THREE.Box3();
+function l1RingOn(id, at, things, pad = 16) {
+  const s = document.getElementById(id), ring = s && s.querySelector(":scope > .guide-ring");
+  const li = s && [...s.querySelectorAll(".guide li[data-at]")].find((e) => (e.dataset.atWas || e.dataset.at) === at);
+  if (!li || !ring) return;
+  if (!li.classList.contains("now") || typeof R3 === "undefined" || !R3) { if (ring.dataset.held === id) { ring.style.transition = ""; delete ring.dataset.held; } return; }
+  if (!li.dataset.atWas) li.dataset.atWas = li.dataset.at || "";
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  for (const o of things()) {
+    if (!o) continue;
+    let shown = true; for (let p = o; p; p = p.parent) if (!p.visible) shown = false;
+    if (!shown) continue;
+    const at = (v) => { v.project(R3.camera); const x = (v.x * 0.5 + 0.5) * 1920, y = (-v.y * 0.5 + 0.5) * 1080; x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); };
+    o.traverseVisible((m) => {
+      if (!m.isMesh || !m.geometry) return;
+      // (a hand of the library is skinned, on a whole body's skeleton: its geometry's box is its rest pose's, so the
+      // joints that move its own vertices are taken, as posed)
+      if (m.isSkinnedMesh && m.skeleton) {
+        if (!m.userData.ringBones) { const si = m.geometry.attributes.skinIndex, sw = m.geometry.attributes.skinWeight, on = new Set();
+          if (si && sw) for (let i = 0; i < si.count; i++) for (let j = 0; j < 4; j++) if (sw.getComponent(i, j) > 0.1) on.add(si.getComponent(i, j));
+          m.userData.ringBones = [...on].map((i) => m.skeleton.bones[i]).filter(Boolean); }
+        for (const b of m.userData.ringBones) at(L1_RV.setFromMatrixPosition(b.matrixWorld));
+        return;
+      }
+      if (!m.geometry.boundingBox) m.geometry.computeBoundingBox();
+      L1_RM.copy(m.geometry.boundingBox).applyMatrix4(m.matrixWorld);
+      for (let k = 0; k < 8; k++) at(L1_RV.set(k & 1 ? L1_RM.max.x : L1_RM.min.x, k & 2 ? L1_RM.max.y : L1_RM.min.y, k & 4 ? L1_RM.max.z : L1_RM.min.z));
+    });
+  }
+  if (!isFinite(x0)) { li.dataset.at = li.dataset.atWas; return; }
+  const w = x1 - x0 + 2 * pad, h = y1 - y0 + 2 * pad;
+  li.dataset.at = `${Math.round((x0 + x1) / 2)},${Math.round((y0 + y1) / 2)},${Math.round(w)},${Math.round(h)}`;
+  ring.style.transition = "opacity .3s"; ring.dataset.held = id; // (no glide: on the thing at once, and while it moves)
+}
 
 // ---------------------------------------------------------------- where a point of the scene lands on the stage
 // The page's camera as js/scene3d.js places it (orbiting its target t at d, az, el; the target drawn at (sx, sy);
@@ -6533,9 +6627,10 @@ block({
     mesh(new THREE.CylinderGeometry(0.55, 0.55, 8, 16), B.penMats[0], 0, 6.7, 0, B.pen);
     B.penHand = null;
     { const spec = typeof MD !== "undefined" && MD.HAND && LIBRARY[MD.HAND.id] ? MD.HAND : l1HandId() ? { id: l1HandId(), length: 17 } : null, ph = spec ? handModel(spec, typeof MD !== "undefined" && MD.PEN_POSE ? MD.PEN_POSE : L1_GRIP, "index") : null;
-      if (ph) { // the scene's grip on a stylus pointing down: its basis for a pole straight down
-        const Y = new THREE.Vector3(0, -1, 0), X = new THREE.Vector3(0.45, 0, 1).normalize(), Z = new THREE.Vector3().crossVectors(X, Y).normalize(); X.crossVectors(Y, Z).normalize();
-        const g = put(new THREE.Group(), B.pen); g.add(ph.group); g.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(X, Y, Z)); g.position.set(1.15 * X.x, 1.8 + 3.4 + 1.15 * X.y, 1.15 * X.z);
+      if (ph) { // the scene's grip on a stylus (scene/scene.js MD.gripPen), on this pen pointing straight down, its magnet's centre 1.8 cm up
+        const g = put(new THREE.Group(), B.pen); g.add(ph.group);
+        if (typeof MD !== "undefined" && MD.gripPen) MD.gripPen(g, new THREE.Vector3(0, -1, 0), new THREE.Vector3(0, 1.8, 0), 1);
+        else { const Y = new THREE.Vector3(0, -1, 0), X = new THREE.Vector3(0.45, 0, 1).normalize(), Z = new THREE.Vector3().crossVectors(X, Y).normalize(); X.crossVectors(Y, Z).normalize(); g.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(X, Y, Z)); g.position.set(1.15 * X.x, 1.8 + 3.4 + 1.15 * X.y, 1.15 * X.z); }
         g.userData.block = "hand"; g.userData.blockName = "l1PenHand"; g.userData.library = spec.id; B.penHand = { g, ph };
       } }
     return { l1: B };
@@ -6998,7 +7093,7 @@ const PAGES = {
         const pos = (tt) => { const a = (TAU * tt) / 16; return [24 * Math.sin(a), 14 + 8 * Math.sin(2 * a), 2 + 9 * Math.cos(a)]; };
         S.l1Obj = 1; S.l1ObjAt = pos(t); S.l1Trail = Array.from({ length: 31 }, (_, i) => { const q = pos(t - 6 + (6 * i) / 30); return [q[0], q[1] + 3.5, q[2]]; });
         S.l1Hand = 1; S.l1HandY = S.l1ObjAt[1] + 7.8; S.l1Grip = 0.45; S.l1Marker = 0; // (held from above, the marker only for the cameras' way)
-        lab({ p: [S.l1ObjAt[0], S.l1ObjAt[1] + 3.5, S.l1ObjAt[2]], text: "an object moved in 3-D", key: "obj", cls: "accent", dy: 70 }); // (on the blue block itself, below the hand)
+        lab({ p: [S.l1ObjAt[0], S.l1ObjAt[1] + 3.5, S.l1ObjAt[2]], text: "an object moved in 3-D", key: "obj", cls: "accent", dy: 92 }); // (on the blue block itself, below the hand; below the ring round the block and the hand, l1RingOn)
         return;
       }
       if (way === 1) {
@@ -7026,6 +7121,8 @@ const PAGES = {
       lab({ p: [13, hp.top + 5, 0], text: "50 mm", key: "bound", cls: "interf", dx: 64, dy: -26 }); // (above its line, clear of the screen's label)
       lab({ p: [0, hp.top + mm / 10 + 1.8, hp.penZ], text: `magnet ${Math.round(mm)} mm up: ${far ? "lost, past 50 mm" : "seen"}`, key: "h", cls: far ? "interf" : "second", dx: -210 });
     },
+    // the first line's ring on the object and the hand that moves it, at once and as they move (l1RingOn)
+    tick() { l1RingOn("motivation", "lab:obj", () => [R3.l1 && R3.l1.obj, R3.l1 && R3.l1.hand && R3.l1.hand.holder]); },
     panel: { optical: l1DrawOptical, imuDrift: l1DrawImu, hallGrid: l1DrawHall },
   },
   // the state of the art: a window alone, no scene
@@ -8278,7 +8375,8 @@ const MAGSIM = (() => {
     // height's grip has its word, and far enough right that a guide's ring round it puts its number badge, drawn on
     // the ring's top-left corner 22 px out, css/deck.css .guide-ring::before, beside the magnet and not on it)
     const leftEnd = H[0] < -35, pole = o.pole || "magnet";
-    label(S, H, name, o.cls || "", key, leftEnd ? { dx: 56, dy: 38, anchor: "left" } : { dx: -30, dy: 12, anchor: "right" });
+    // (o.gap: px kept from the magnet's centre, where a guide's ring is round the magnet itself, narrative/pages.js l1RingOn)
+    label(S, H, name, o.cls || "", key, leftEnd ? { dx: Math.max(56, o.gap || 0), dy: 38, anchor: "left" } : { dx: -(o.gap || 30), dy: 12, anchor: "right" });
     const G = gripLabels(S, st, H, { pole, from: o.from ?? 0, step: o.step ?? 0 });
     if (!o.cue) return;
     const cue = cueOf(st, words); if (!cue) return;
@@ -8740,9 +8838,11 @@ const MAGSIM = (() => {
       const H = simFrame(st, ctx.dt), s = st.sim, r = lastRec(s);
       movedNow(st);
       pathScene(S, st, H, r, s, P);
-      subjectLabels(S, st, H, "drag it fast, then slow", step === 1 ? "NEW · runs Fig. 5a's path" : "magnet (2.5× size)", "magnet", { cls: step === 1 ? "new accent" : "", cue: true, from: C2_FROM, step });
+      subjectLabels(S, st, H, "drag it fast, then slow", step === 1 ? "NEW · runs Fig. 5a's path" : "magnet (2.5× size)", "magnet", { cls: step === 1 ? "new accent" : "", cue: true, from: C2_FROM, step, gap: step === 1 ? 60 : 0 });
       if (step === 2) S.links = [{ p: H, to: "track" }];
     },
+    // the first line's ring on the magnet itself, at once and as it runs round the path (narrative/pages.js, l1RingOn)
+    tick: () => l1RingOn("c2", "lab:magnet", () => [R3.mdMag0 && R3.mdMag0.body], 26),
     status: () => { const v = trueSpeed(SIMS.c2.sim); return `Fixed 0.5 s average · ${v == null ? "–" : Math.round(v)} mm/s`; },
     ro() {
       const st = SIMS.c2, r = lastRec(st.sim); if (!r) return {};
@@ -8857,6 +8957,13 @@ const MAGSIM = (() => {
     st.rest = M.place(st, scenePt(q.m2), "plane");
   }
   const sepOf = (st) => { const r = st && st.sim && lastRec(st.sim); return r && r.sep != null ? r.sep : null; };
+  // s3: the model's curve for the solver picked and its error at the separation now, read off that same curve (the
+  // chain's test of Fig. 9 at the page's pace, kept: physics/chain.js KEPT_PAIR, pairAt), so the readout and the
+  // curve agree and a separation always reads the same (Linzhen, 2026-12-01, note 4); the run's own error, one noisy
+  // run with a new seed each time, is no longer what the page reports
+  const solverOf = (st) => SOLVERS[st && st.ctl ? st.ctl.solver : 2] || "combined";
+  const s3Curve = (st) => (typeof CHAIN !== "undefined" && CHAIN.pairCurve ? CHAIN.pairCurve(solverOf(st)) : []);
+  const s3At = (st) => { const v = sepOf(st); return v == null || typeof CHAIN === "undefined" || !CHAIN.pairAt ? null : CHAIN.pairAt(solverOf(st), v); };
   const livePair = (st) => { const r = st && st.sim && lastRec(st.sim); if (!r || r.sep == null) return []; const v = steadyR(st, "errS", (q) => q.pos); return v == null ? [] : [[clamp(r.sep, 0, 525), v]]; };
   const PAIR_TOP = 80, PAIR_L = 90, PAIR_T = 72; // (mm: c3's chart top, Fig. 9's one-magnet curve peaks near 42 mm; the plot's left and top, px)
   const pairSpec = (id, two) => ({
@@ -8865,12 +8972,17 @@ const MAGSIM = (() => {
       { pts: () => [[T5 * 1000, 0], [T5 * 1000, two ? 50 : PAIR_TOP]], col: "ink-3", line: true, w: 2, dash: [6, 6] },
       { pts: () => fig9Pts("one"), col: "measured", line: true, w: 3 },
       ...(two ? [{ pts: () => fig9Pts("two"), col: "measured", line: true, w: 3, dash: [9, 6] }, { pts: () => fig9Pts("two"), col: "measured", r: 3.5 }] : []),
-      { pts: (st) => M.binPts(st && st.sim, "sep", 8), col: "accent", r: 6 },
-      { pts: livePair, col: "accent", ring: 3, r: 9 },
+      ...(two ? [
+        { pts: (st) => s3Curve(st), col: "accent", line: true, w: 3 },
+        { pts: (st) => { const v = sepOf(st), e = s3At(st); return v == null || e == null ? [] : [[clamp(v, 0, 525), e]]; }, col: "accent", ring: 3, r: 9 },
+      ] : [
+        { pts: (st) => M.binPts(st && st.sim, "sep", 8), col: "accent", r: 6 },
+        { pts: livePair, col: "accent", ring: 3, r: 9 },
+      ]),
     ],
     now: (st) => { const v = sepOf(st); return v == null ? null : { at: clamp(v, 0, 525) }; },
     ticks: { at: two ? [30, 200, 400] : [30, 100, 200, 300, 400, 500], fmt: (v) => `${v} mm`, dy: 22, size: 15 },
-    legend: two ? [["one", "measured", 3], ["two", "measured", 3, [9, 6]], ["model", "accent", 8]] : [["Fig. 9, one-magnet", "measured", 3], ["model", "accent", 8]], legendY: 10,
+    legend: two ? [["one", "measured", 3], ["two", "measured", 3, [9, 6]], ["model", "accent", 3]] : [["Fig. 9, one-magnet", "measured", 3], ["model", "accent", 8]], legendY: 10,
   });
   // the window, its words where no line crosses them: over the plot, the switch's (Fig. 9's green threshold: on c3 at
   // its dashed line, on s3 at the row's right) and, on s3, why the model lies under Fig. 9 (the chain's own test of
@@ -8879,8 +8991,11 @@ const MAGSIM = (() => {
   // the legend's row, Fig. 9's dots (its combined solver), or a model's point past the chart's top, an arrow at its
   // edge (template/js/windows.js), named
   function drawPair(id, two) {
-    const spec = pairSpec(id, two), top = two ? 50 : PAIR_TOP;
+    const spec = pairSpec(id, two);
     return (g, ctx, w, h) => {
+      // (s3: the axis up to 90 mm while the one-magnet solvers' curve, which peaks near 80 mm, is drawn)
+      const top = two ? (solverOf(SIMS[id]) === "one" ? 90 : 50) : PAIR_TOP;
+      spec.y[1] = top; spec.series[0].pts = () => [[T5 * 1000, 0], [T5 * 1000, top]];
       drawWindow(spec, g, ctx, w, h);
       const x = PAIR_L + ((T5 * 1000) / 525) * (w - PAIR_L - 18), st = SIMS[id], y = PAIR_T - 10;
       if (!two) text(g, "400 mm", x, y, { size: 14, col: C["ink-3"], align: "center" });
@@ -8890,7 +9005,7 @@ const MAGSIM = (() => {
         text(g, "model lower: its magnets slower", PAIR_L, 50, { size: 13, col: C.accent, weight: 600 });
         text(g, "than Fig. 9's (about 200 mm/s, assumed)", PAIR_L, 68, { size: 13, col: C.accent, weight: 600 });
       }
-      const over = M.binPts(st && st.sim, "sep", 8).some((q) => q[1] > top), ky = h - 10, kx = w - 18;
+      const over = (two ? s3Curve(st) : M.binPts(st && st.sim, "sep", 8)).some((q) => q[1] > top), ky = h - 10, kx = w - 18;
       if (over) {
         text(g, `over ${top} mm`, kx, ky, { size: 14, col: C["ink-2"], align: "right" });
         g.save(); g.font = `500 14px ${MONO}`; const tw = g.measureText(`over ${top} mm`).width; g.restore();
@@ -9032,7 +9147,7 @@ const MAGSIM = (() => {
     ro() {
       const st = SIMS.s3, r = lastRec(st.sim); if (!r) return {};
       const which = modeOf(st, r) === "two" ? "two" : "one";
-      return { sep: r.sep == null ? "–" : `${Math.round(r.sep)} mm`, posErr: mmS2(steadyR(st, "pos", (q) => q.pos, 1)), paperErr: paperS(r.sep == null ? null : fig9(which, r.sep)) };
+      return { sep: r.sep == null ? "–" : `${Math.round(r.sep)} mm`, posErr: mmS2(s3At(st)), paperErr: paperS(r.sep == null ? null : fig9(which, r.sep)) };
     },
     panel: { solvers: drawSolvers, pair: drawPair("s3", true) },
     lights: { main: "solvers", by: { solver: ["solvers", "posErr", "paperErr"], drag: ["pair", "sep", "posErr", "paperErr"] } },
@@ -9065,7 +9180,7 @@ const MAGSIM = (() => {
 
 MDU.SIZES = ["half", "five8", "three4", "one"];
 MDU.size = (st) => MDU.SIZES[clamp(Math.round(st.ctl.size ?? 2), 0, 3)];
-MDU.AIM0 = (() => { const a = [0.8, -0.57, -0.18], l = Math.hypot(...a); return a.map((v) => v / l); })(); // held as a pen, 55° off upright: the tip down, right and a little away, the hand on its left
+MDU.AIM0 = (() => { const a = [-0.8, -0.57, -0.18], l = Math.hypot(...a); return a.map((v) => v / l); })(); // held as a pen in the right hand, 55° off upright: the tip down, left and a little away, the hand on its right (Linzhen, 2026-12-01: the hand's tip right, the hand on its left, held it as no right hand does)
 MDU.TILT0 = (() => { const [th, ph] = MD.thph(MDU.AIM0); return { tilt: Math.round((th * 18000) / Math.PI) / 100, turn: Math.round((ph * 18000) / Math.PI) / 100 }; })();
 MDU.BOX = [790, 165, 1800, 735]; // the scene's part of the stage: right of the text column, under the capsule, over the windows, in the frame
 MDU.WIN = 12; // s of the drawing the window shows
@@ -9120,13 +9235,13 @@ MDU.LOCK = 30; MDU.TWIST = 45; MDU.RING = 6; // degrees: locked past 30, turned 
 // top, the turn's on its ring at the twist
 MDU.grips = (st) => {
   const P = st.pos, u = MDU.aim(st), top = [MDU.btn[0], DESK.TOP + MD.BTN.rest - clamp(st.ctl.button || 0, 0, 15) / 10, MDU.btn[1]], th = ((st.ctl.twist || 0) * Math.PI) / 180;
-  return { raise: [P[0] + 13, P[1], P[2]], tilt: [P[0] - 17 * u[0], P[1] - 17 * u[1], P[2] - 17 * u[2]], press: top, turn: [top[0] + MDU.RING * Math.cos(th), top[1], top[2] - MDU.RING * Math.sin(th)] };
+  return { raise: [P[0] - 18, P[1], P[2]], tilt: [P[0] - 17 * u[0], P[1] - 17 * u[1], P[2] - 17 * u[2]], press: top, turn: [top[0] + MDU.RING * Math.cos(th), top[1], top[2] - MDU.RING * Math.sin(th)] };
 };
 // the grips' words, each a label of the page's (the accent's, on its dark pill), beside its grip and off the things
 // (a label's point on the desk top behind it, not on the small button: the check reads the thing at a label's point)
 MDU.gripLabels = (S, st) => {
   const G = MDU.grips(st), lk = MDU.locked(st), L = (p, text, key, o) => S.labels.push({ p, text, cls: "accent", key, ...o });
-  L(G.raise, "raise", "raise", { anchor: "left", dx: 22 });
+  L(G.raise, "raise", "raise", { anchor: "right", dx: -22, dy: -20 }); // (left of the stylus, the hand holding it on its right; over the stylus's word)
   L(G.tilt, "tilt", "tilt", { anchor: "left", dx: 20 });
   L([G.press[0] - 7, G.press[1], G.press[2]], "press", "press", { anchor: "right", dx: -2 });
   L(G.turn, lk ? "turn back" : "turn to lock", "turn", { anchor: "left", dx: 20 });
@@ -9230,7 +9345,7 @@ function MDUframe(run, st, pos, t, T) {
 // ---- the page's subject: the stylus (its magnet's centre, scene cm), its pole the controls tilt and turn (the aim
 // handle sets them, so a drag of it is seen to move what it sets)
 const MDUst = defineSim("use", {
-  rest: MDU.REST, ctl: { auto: true, size: 2, button: 0, twist: 0, ...MDU.TILT0 },
+  rest: MDU.REST, ctl: { auto: true, size: 2, button: 0, twist: 0, height: 1, ...MDU.TILT0 },
   // its own move: the letters IMWU and a loop in the air (MDU.PATH), its pole as the hand tilts it
   auto: (tau) => { const c = MDU.centreAt(tau); return [c[0] - MDU.REST[0], c[1] - MDU.REST[1], c[2] - MDU.REST[2]]; },
   autoPose: (tau) => ({ aim: MDU.aimAt(tau).map((v) => -v) }), // (its aim handle points the stylus's far end: the pole reversed)
@@ -9255,11 +9370,24 @@ MDUst.again = () => { MDUst.sim = MDUrun(MDUst); };
   own.control = (st, name, value, old) => {
     if (st.id !== "use") return control ? control.call(own, st, name, value, old) : undefined;
     if (name === "size") st.again();
+    // the Height slider: the stylus raised or lowered where it is (its height grip and the wheel move it too; tick keeps the slider in step)
+    if (name === "height") { const b = st.ctl.auto ? st.pos : st.rest; setRest(st, [b[0], DESK.TOP + value, b[2]]); }
     if (name === "auto" && !value) { st.ctl.button = 0; st.ctl.twist = 0; syncControls("use"); } // the page's own move stopped: its button let up, the reader's to press and turn
   };
 }
+// The camera's window on this page (template/js/reader.js, #readercam; css/deck.css puts it 240 px wide at the scene's
+// top right, over the desk's right end, the button and its words): smaller, in the strip right of the desk under the
+// paper's page, clear of the desk, the stylus, the button's words, the windows and the text (Linzhen, 2026-12-01, note 5: “The camera box should not cover the scene
+// behind it (the desk and the rest).”). On this page only: the other pages keep the template's.
+{
+  const css = document.createElement("style");
+  css.textContent = "body:has(#use.on) #readercam { left: auto; right: 18px; top: 116px; width: 124px; padding: 6px; font-size: 11px; line-height: 1.25; } body:has(#use.on) #readercam canvas { width: 124px; height: 93px; } body:has(#use.on) #readercam .rcnote { font-size: 10px; }";
+  document.head.appendChild(css);
+}
 // the view's right laid on the desk (a unit vector, scene), for the camera's hand
 function MDUright() { if (!R3) return [1, 0, 0]; const A = viewAxes(), l = Math.hypot(A.R[0], A.R[2]); return l > 0.2 ? [A.R[0] / l, 0, A.R[2] / l] : [1, 0, 0]; }
+// away from the reader across the desk, square to the view's right on it (the right [1, 0, 0]: the desk's far side, −Z)
+const MDUaway = (R) => [R[2], 0, -R[0]];
 const MDUfmt = (v, d = 1) => (v >= 10 ? v.toFixed(0) : v.toFixed(d));
 // the stylus's position error here: the mean over the last 1.5 s, the last one kept while the stylus and the button are
 // still (a number that shakes by itself is not believed); the readout and the window say this one number
@@ -9278,7 +9406,7 @@ PAGES.use = {
   // letters, js/handles.js hText, which the reviews could not read; so each handle's own words are left empty)
   handles: [
     // raised beside a ruler from the top under it, a mark every 5 cm, beside the stylus's far end, clear of its other grips
-    { dof: "height", at: (st) => MDU.grips(st).raise, foot: (st) => [st.pos[0] + 13, DESK.TOP, st.pos[2]], tick: 5,
+    { dof: "height", at: (st) => MDU.grips(st).raise, foot: (st) => [st.pos[0] - 18, DESK.TOP, st.pos[2]], tick: 5,
       get: (st) => st.rest[1] - DESK.TOP, set: (st, v) => setRest(st, [st.rest[0], DESK.TOP + v, st.rest[2]]), range: [MDU.HMIN, MDU.HMAX], label: () => "" },
     // pointed by the tip of an arrow from its far end, along it (the pole reversed: the north pole points to the tip),
     // so the grip and its arrow stand clear of the stylus they turn
@@ -9294,11 +9422,18 @@ PAGES.use = {
     { dof: "turn", ctl: ["twist", "button"], axis: [0, 1, 0], zero: [1, 0, 0], r: MDU.RING, range: [-MDU.TWIST, MDU.TWIST], at: (st) => MDU.grips(st).press,
       get: (st) => st.ctl.twist || 0, set: (st, v) => setControl("use", "twist", v), label: () => "" },
   ],
-  // the camera's own subject here (template/js/reader.js): the stylus, moved right and up as the view shows them (cm)
+  // the camera's own subject here (template/js/reader.js): the stylus moved over the desk only, in its plane: the hand
+  // moved right moves it right as the view shows the desk, and moved up moves it away across the desk (cm); its height
+  // is the wheel's and the Height slider's, never the hand's (Linzhen, 2026-12-01, note 6: “Can the camera's hand
+  // gesture control only the 2D position on the desk plane, and leave the height to the scroll wheel or a manual slider?”)
   camera: {
     drag: "plane",
-    at() { const st = SIMS.use, R = MDUright(); return [st.pos[0] * R[0] + st.pos[2] * R[2], st.pos[1] - DESK.TOP]; },
-    place([r, u]) { const st = SIMS.use, R = MDUright(), b = st.ctl.auto ? st.pos : st.rest, k = r - (b[0] * R[0] + b[2] * R[2]); setRest(st, [b[0] + k * R[0], DESK.TOP + u, b[2] + k * R[2]]); },
+    at() { const st = SIMS.use, R = MDUright(), F = MDUaway(R); return [st.pos[0] * R[0] + st.pos[2] * R[2], st.pos[0] * F[0] + st.pos[2] * F[2]]; },
+    place([r, f]) {
+      const st = SIMS.use, R = MDUright(), F = MDUaway(R), b = st.ctl.auto ? st.pos : st.rest;
+      const kr = r - (b[0] * R[0] + b[2] * R[2]), kf = f - (b[0] * F[0] + b[2] * F[2]);
+      setRest(st, [b[0] + kr * R[0] + kf * F[0], b[1], b[2] + kr * R[2] + kf * F[2]]);
+    },
     stage() { return onStage(SIMS.use.pos); },
   },
   update(S, ctx) {
@@ -9350,6 +9485,8 @@ PAGES.use = {
   reset() { SIMS.use.reset(); MDU.drawn = 0; syncControls("use"); },
   tick() {
     const st = SIMS.use;
+    // the Height slider in step with the stylus, however it was raised (the wheel, its grip, the page's own move)
+    { const h = Math.round((st.ctl.auto ? st.pos : st.rest)[1] - DESK.TOP); if (st.ctl.height !== h) { st.ctl.height = h; syncControls("use"); } }
     if (typeof readerOn === "function" && readerOn() && READER.grip && READER.grip.id === "use") MDUtask("camera");
     if (MDU.drawn > 10) MDUtask("ink");
     if (!st.ctl.auto && st.rest[1] - DESK.TOP >= 30) MDUtask("raise");
@@ -9575,19 +9712,15 @@ block((() => {
         const t = markPart(tracker(M, own), "vive"); t.position.y = 22; stand.add(t);
       }
       // a hand holding the tool by its rod, as the authors' videos move it (video 1, 0:35–0:43; video 3, 0:29–0:32): the
-      // shared library's right hand (template/blocks/hand.js, handModel), held as a pen is (the scene part's stylus hand,
-      // scene/scene.js), its index on the rod 4.6 cm over the magnet, the back of the hand toward the camera's side; set
-      // once in the tool's frame (the rod its +y, the magnet at its origin), so it moves with the tool
+      // shared library's right hand (template/blocks/hand.js, handModel) held as a pen is, the scene's stylus grip
+      // (scene/scene.js MD.PEN_POSE, MD.gripPen: the rod between the thumb and the index, resting on the middle finger,
+      // the back of the hand up, the wrist low and toward the writer), set each frame from the tool's pose, so it holds
+      // the rod as a person does however the tool is turned (Linzhen, 2026-12-01, note 3: “most of the time, the pen is
+      // held strangely by the hands”: the hand had been set once in the tool's frame, gripping its rod from above)
       let hand = null;
       try {
-        const h = typeof handModel === "function" ? handModel({ id: "HUM-hand_right_short", length: 17 }, { index: [0.3, 0.5, 0.3], middle: [0.7, 0.85, 0.5], ring: [1.15, 1.3, 0.9], pinky: [1.2, 1.3, 0.9], thumb: [0.45, 0.35, 0.2] }, "index") : null;
-        if (h) {
-          hand = new THREE.Group(); hand.add(h.group); hand.userData.hand = h; tool.add(hand);
-          const V3 = (x, y, z) => new THREE.Vector3(x, y, z), Tt = V3(0, -1, 0), U = V3(Math.sin(0.42), 0, Math.cos(0.42)), Rr = V3().crossVectors(Tt, U).normalize();
-          const back = U.clone().addScaledVector(Rr, 1.4).normalize(), Y = Tt.clone().addScaledVector(back, -0.2).normalize(), Z = V3().crossVectors(back, Y).normalize(), X = V3().crossVectors(Y, Z).normalize();
-          hand.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(X, Y, Z));
-          hand.position.copy(V3(0, 0, 0).addScaledVector(Tt, -4.6).addScaledVector(back, 0.8).addScaledVector(Rr, 2.6));
-        }
+        const h = typeof handModel === "function" ? handModel(MD.HAND, MD.PEN_POSE, "index") : null;
+        if (h) { hand = new THREE.Group(); hand.add(h.group); hand.userData.hand = h; root.add(hand); }
       } catch (e) { console.warn("sim-real: the hand on the tool is not drawn:", e); hand = null; }
       return { rig: { root, tool, mats, hand } };
     },
@@ -9598,11 +9731,14 @@ block((() => {
       if (R.hand) { R.hand.visible = a > 0.01; R.hand.userData.hand.lib.setOpacity(a); }
       const T = S.rigTool;
       R.tool.visible = a > 0.01 && !!T;
+      if (R.hand) R.hand.visible = R.tool.visible; // (on the rig's root, not the tool's: shown with the tool)
       if (!T) return;
       // the tool from the magnet's centre to the tracker, opposite its north pole (the pole along the tracker's z)
       const n = new THREE.Vector3(...T.aim).normalize();
       R.tool.position.set(...T.at);
       R.tool.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), n.clone().negate());
+      // the hand on the rod as on a pen: the rod's axis toward the magnet (its tip end) through the magnet's centre
+      if (R.hand) MD.gripPen(R.hand, n.clone(), new THREE.Vector3(...T.at), 1);
     },
   };
 })());
@@ -10725,6 +10861,7 @@ function defineLayout(id, cfg) {
   // a button: one of the paper's layouts put back
   st.act = (a) => { const name = a.startsWith("layout:") && a.slice(7); if (name && cfg.layouts[name]) { st.use(name); if (cfg.onLayout) cfg.onLayout(name); } };
   st.ctl = { ...(cfg.ctl || {}) }; st.use(names[0]);
+  st.ctl0 = { ...st.ctl }; // (what “Start again” puts back, js/sim-ui.js, with the first layout)
   LAYOUTS[id] = st; SIMS[id] = st;
   layoutPointer(st);
   return st;
@@ -11723,7 +11860,26 @@ MDA.at3 = () => MAG.toScene([MDA.mag.x / 100, MDA.mag.y / 100, (layoutOf("exp-ar
   const GS = { n: 16, pitch: 0.005, range: 50, z: 0.001 }; // GaussSense: its grid's sensors, spacing (m), range (mm), depth
   const TILE = [0.875, 0.475]; // the grid's centre on the desk (chain m): the desk's centre, under the magnet at rest
   const hNow = (st) => E.hOf(st.pos || st.rest);
-  const live = (st, key) => { const s = st.sim, r = s && lastRec(s); return r && r[key] != null ? steadyMean(s, "rel" + key, r[key], 1.5) : null; };
+  // MagDesk's error here (the readout "MagDesk, here" and the window's dots): while the magnet moves, the mean over the
+  // last 1.5 s; once it rests (its place and its pole still), REST_SETTLE seconds for the filter to catch up (its lag from
+  // the move), then the mean over the next REST_S seconds, held while it stays (round 2, 2026-12-02: tools/check.mjs, “the subject held still, the readout md moves between 1.77 and
+  // 3.2 in 2 s”. What shook: the magnet still, the tracker's filtered error drifts slowly about its mean, 1.8 to 3.4 mm
+  // over a few seconds, and a 1.5 s running mean followed the drift)
+  const REST_SETTLE = 1, REST_S = 1.5;
+  const REST = {};
+  const live = (st, key) => {
+    const s = st.sim, r = s && lastRec(s); if (!r || r[key] == null) return null;
+    const p = st.pos || st.rest, u = E.aimOf(st), R = (REST[key] ||= {});
+    const moved = R.sim !== s || !R.p || Math.hypot(p[0] - R.p[0], p[1] - R.p[1], p[2] - R.p[2]) > 1e-4 || Math.hypot(u[0] - R.u[0], u[1] - R.u[1], u[2] - R.u[2]) > 1e-4;
+    R.sim = s; R.p = p.slice(); R.u = u.slice();
+    const run = steadyMean(s, "rel" + key, r[key], 1.5);
+    if (moved) { R.t0 = s.t; R.sum = 0; R.n = 0; R.last = null; R.held = null; return run; }
+    if (R.held != null) return R.held;
+    if (s.t - R.t0 < REST_SETTLE) return run;
+    if (R.last !== r) { R.sum += r[key]; R.n += 1; R.last = r; }
+    if (s.t - R.t0 >= REST_SETTLE + REST_S && R.n) R.held = R.sum / R.n;
+    return R.n ? R.sum / R.n : run;
+  };
   const X = { tried: false, rest0: null };
 
   // ---- what each array reads of the magnet now, by the chain's field (T → µT), the background taken away
@@ -12510,6 +12666,10 @@ function fitColumn(s) {
   const fits = [".turns", ":scope > .controls", ".morectl[open] > .controls"].flatMap((q) => [...t.querySelectorAll(q)]).filter(shown);
   const was = new Map(fits.map((e) => [e, e.offsetHeight]));
   for (const e of fits) { e.style.transition = "none"; e.style.maxHeight = ""; e.classList.remove("fitscroll"); }
+  // each part's own height, uncut: its box, not its scrollHeight (alpha.95: a step's hover help, hidden and absolute, hangs
+  // under the list by its height and is in its scrollHeight; alpha.94 slid the list to that height, cleared it, and the box
+  // fell back, twice a second, on a page of tabs)
+  const whole = new Map(fits.map((e) => [e, e.offsetHeight]));
   const focus = fitFocus && fits.includes(fitFocus) ? fitFocus : null, others = fits.filter((e) => e !== focus);
   const cut = (list, least) => { for (const e of list) {
     const over = flow() - limit; if (over <= 0) return true;
@@ -12524,28 +12684,42 @@ function fitColumn(s) {
   cut(others, 96) || cut(others, 56) || (focus && (cut([focus], 96) || cut([focus], 56)));
   // (a part that grows or gives way slides there, never jumps: the owner, 2026-11-29: “没有动画很生硬”)
   for (const e of fits) {
-    const to = e.style.maxHeight ? parseFloat(e.style.maxHeight) : e.scrollHeight, from = was.get(e);
+    const to = e.style.maxHeight ? parseFloat(e.style.maxHeight) : whole.get(e), from = was.get(e);
     if (!from || Math.abs(to - from) < 3 || fitBusyAnim) { e.style.transition = ""; continue; }
     const keep = e.style.maxHeight; e.style.maxHeight = from + "px"; void e.offsetHeight;
     e.style.transition = "max-height .28s ease"; e.style.maxHeight = to + "px";
     if (!keep) e.style.overflowY = "hidden";
-    clearTimeout(e._fitT); e._fitT = setTimeout(() => { e.style.transition = ""; if (!keep) { e.style.maxHeight = ""; e.style.overflowY = ""; } }, 320);
+    clearTimeout(e._fitT); e._fitT = setTimeout(() => { e._fitT = 0; e.style.transition = ""; if (!keep) { e.style.maxHeight = ""; e.style.overflowY = ""; } }, 320);
   }
 }
 let fitBusyAnim = false; // (the kit's own checks: no slide, the fit at once)
-// fitted again only when what decides the fit has changed: the page, its step, the content heights of the column's parts
-// (scrollHeight: read, never written, so a frame with nothing new costs no layout), its folds opened, its status line
+// A fit's slide still running (its max-height easing, above): the column is not fitted again until it ends, so a fit never
+// starts its own slide again (AmI's think-aloud, 2026-12-01, a paper's Real-to-Simulation Gap and Generalization study: “the window will adjust
+// the height by itself all the time without any interact or input”; each frame's signature read the heights the slide was
+// changing, each new fit started the slide again, and the steps' box moved for as long as the page was open)
+const fitMoving = (s) => !!s && [...s.querySelectorAll(".turns, .controls")].some((e) => e._fitT);
+// fitted again only when what decides the fit has changed: the page, its step, the heights of the column's parts (read,
+// never written, so a frame with nothing new costs no layout), its folds opened, its status line. The heights are boxes
+// (offsetHeight), not scrollHeight: what hangs out of a part unseen (a hover help, absolute) and what a slide clips do not
+// change them; a part the fit holds (its max-height) is read at its content's height, so new content in it is seen (alpha.95)
 let fitSig = "";
-function fitIfChanged(s) {
-  const t = s && s.querySelector(":scope > .text, .only:not([hidden]) > .text"); if (!t) return;
+function fitSigOf(s) {
+  const t = s && s.querySelector(":scope > .text, .only:not([hidden]) > .text"); if (!t) return "";
+  const box = (e) => (e.getClientRects().length ? (e.style.maxHeight ? "h" + e.scrollHeight : e.offsetHeight) : 0);
   const parts = [...t.querySelectorAll(".ros, .morectl, .controls, .turns")];
-  const sig = cur + "|" + step + "|" + [...t.children].map((c) => (c.getClientRects().length ? c.scrollHeight : 0)).join(",") + "|" + parts.map((e) => e.scrollHeight + (e.open ? "o" : "")).join(",") + "|" + [...s.querySelectorAll(".capsule")].map((c) => c.offsetTop).join(",");
-  if (sig === fitSig) return; fitSig = sig; fitColumn(s); fitSig = cur + "|" + step + "|" + [...t.children].map((c) => (c.getClientRects().length ? c.scrollHeight : 0)).join(",") + "|" + parts.map((e) => e.scrollHeight + (e.open ? "o" : "")).join(",") + "|" + [...s.querySelectorAll(".capsule")].map((c) => c.offsetTop).join(",");
+  return cur + "|" + step + "|" + [...t.children].map((c) => (c.getClientRects().length ? c.offsetHeight : 0)).join(",") + "|" + parts.map((e) => box(e) + (e.open ? "o" : "")).join(",") + "|" + [...s.querySelectorAll(".capsule")].map((c) => c.offsetTop).join(",");
+}
+function fitIfChanged(s) {
+  if (fitMoving(s)) return; // (its slide ends first; what changed meanwhile is fitted then)
+  const sig = fitSigOf(s); if (!sig || sig === fitSig) return;
+  fitSig = sig; fitColumn(s); fitSig = fitSigOf(s);
 }
 { let fitT = 0, busy = false;
   // a fit changes the column's size, which the observer sees: its own changes are not answered (no loop), and only a fold or a
-  // control the reader opens is fitted at once (a paper, 2026-11-23: an observer answering itself kept a page from starting)
-  const fit = () => { if (busy) return; busy = true; try { fitColumn(slides[cur]); } catch (e) {} requestAnimationFrame(() => requestAnimationFrame(() => { busy = false; })); };
+  // control the reader opens is fitted at once (a paper, 2026-11-23: an observer answering itself kept a page from starting).
+  // The observer, the timer and a click fit only what has changed, and never while a slide runs (alpha.95: before, each of
+  // them fitted the column again whatever it showed, every 1.5 s at least, and started the slide again)
+  const fit = () => { if (busy || fitMoving(slides[cur])) return; busy = true; try { fitIfChanged(slides[cur]); } catch (e) {} requestAnimationFrame(() => requestAnimationFrame(() => { busy = false; })); };
   const later = () => { clearTimeout(fitT); fitT = setTimeout(fit, 30); };
   const now = () => { fit(); later(); };
   document.addEventListener("toggle", now, true); document.addEventListener("click", later, true); addEventListener("resize", later);
@@ -12620,8 +12794,9 @@ function turnNow(sec) {
       // (2026-11-17: any control no step names, not the tries alone; on arrival a page shows its first step only)
       (el.closest("label.slider") || el).classList.toggle("later", !open && (named.has(n) ? !reached.has(n) : true));
     }
-    // the readouts come with the first try's numbers: until a step is done there is nothing of the reader's to read
-    for (const r of box.querySelectorAll(".ros")) r.classList.toggle("later", !all && at === 0 && lis.length > 0);
+    // the readouts are there from arrival, dimmed until a step is done, then full, in place: no layout jump (AmI, 2026-12-02,
+    // alpha.95: “第一步前也显示读数”, after a think-aloud's “no reading” on pages whose readouts waited for the first try)
+    for (const r of box.querySelectorAll(".ros")) { r.classList.remove("later"); r.classList.toggle("pre", !all && at === 0 && lis.length > 0); }
     for (const g of box.querySelectorAll(".presets")) g.classList.toggle("later", ![...g.querySelectorAll(".btn")].some((b) => !b.classList.contains("later")));
     for (const m of box.querySelectorAll(".morectl")) m.classList.toggle("later", !open);
     const more = ol.nextElementSibling; if (more && more.matches(".allctl")) more.hidden = open;
@@ -14035,7 +14210,9 @@ for (const sec of document.querySelectorAll(".slide.sim")) {
   for (const all of sec.querySelectorAll(".allctl")) {
     const b = document.createElement("button"); b.type = "button"; b.className = "allctl again"; b.textContent = "↺ Start again";
     b.title = "Every control back to where this page began";
-    b.addEventListener("click", (e) => { e.stopPropagation(); const st = SIMS[id]; if (!st) return; st.undo = {}; setMany(id, Object.fromEntries(Object.entries(st.ctl0).filter(([k]) => k !== "auto"))); st.rest = st.cfg.rest.slice(); syncControls(id); });
+    // (a layout's page, js/layout.js: its controls as given and its first layout put back; alpha.95: it has no rest, and
+    // the button threw “Cannot convert undefined or null to object” and put nothing back, a check's page error on a paper)
+    b.addEventListener("click", (e) => { e.stopPropagation(); const st = SIMS[id]; if (!st) return; st.undo = {}; setMany(id, Object.fromEntries(Object.entries(st.ctl0 || {}).filter(([k]) => k !== "auto"))); if (st.layout) { if (st.act) st.act("layout:" + Object.keys(st.cfg.layouts)[0]); } else st.rest = st.cfg.rest.slice(); syncControls(id); });
     all.after(b);
   }
   for (const el of sec.querySelectorAll("[data-act]")) el.addEventListener("click", (e) => { e.stopPropagation(); if (el.dataset.act === "reset") SIMS[id].reset(); if (el.dataset.act === "clear" && PAGES[id].clear) PAGES[id].clear(); if (SIMS[id].act) { SIMS[id].act(el.dataset.act); syncControls(id); } lightBy(id, el.dataset.act, undefined, el); turnUsed(id, "act:" + el.dataset.act); });
@@ -15468,7 +15645,7 @@ const FB_H2C = "https://cdn.jsdelivr.net/npm/html2canvas-pro@1.5.8/dist/html2can
 const PAGE_THUMBS = {"about":"thumbs/about.jpg","all":"thumbs/all.jpg","c1":"thumbs/c1.jpg","c2":"thumbs/c2.jpg","c3":"thumbs/c3.jpg","demo":"thumbs/demo.jpg","exp-ablation":"thumbs/exp-ablation.jpg","exp-array":"thumbs/exp-array.jpg","exp-general":"thumbs/exp-general.jpg","exp-kg":"thumbs/exp-kg.jpg","exp-kg2":"thumbs/exp-kg2.jpg","exp-physics":"thumbs/exp-physics.jpg","exp-related":"thumbs/exp-related.jpg","exp-world":"thumbs/exp-world.jpg","explore":"thumbs/explore.jpg","gap":"thumbs/gap.jpg","how":"thumbs/how.jpg","idea":"thumbs/idea.jpg","inuse":"thumbs/inuse.jpg","level-1":"thumbs/level-1.jpg","motivation":"thumbs/motivation.jpg","open":"thumbs/open.jpg","s1":"thumbs/s1.jpg","s2":"thumbs/s2.jpg","s3":"thumbs/s3.jpg","see":"thumbs/see.jpg","sense2sim":"thumbs/sense2sim.jpg","sim-real":"thumbs/sim-real.jpg","start-2":"thumbs/start-2.jpg","start":"thumbs/start.jpg","terms":"thumbs/terms.jpg","title":"thumbs/title.jpg","use":"thumbs/use.jpg","who":"thumbs/who.jpg"};
 // what each answer says it came from: the simulation (its repository's name, Sense2Sim-<paper>), the kit's version and
 // the kind of reader (as picked on the first page, or the default kind marked "not picked"); tools/site.mjs fills S2S_SITE
-const S2S_SITE = {"name":"Sense2Sim-MagDesk","kit":"6.0.0-alpha.94","title":"MagDesk: Interactive Tabletop Workspace Based on Passive Magnetic Tracking","url":"https://ambient-intelligence-lab-umich-eecs.github.io/Sense2Sim-MagDesk/","build":"20261202T041732","opening":true};
+const S2S_SITE = {"name":"Sense2Sim-MagDesk","kit":"6.0.0-alpha.96","title":"MagDesk: Interactive Tabletop Workspace Based on Passive Magnetic Tracking","url":"https://ambient-intelligence-lab-umich-eecs.github.io/Sense2Sim-MagDesk/","build":"20261202T181329","opening":true};
 const s2sSite = () => S2S_SITE.name || (location.pathname.match(/\/(Sense2Sim-[^/]+)\//) || [])[1] || document.title;
 // (with the page's build: a note names the very version it was written on, so a step moved since can be found; the owner, 2026-11-28)
 const s2sKit = () => [S2S_SITE.kit, S2S_SITE.build].filter(Boolean).join(" · ");
