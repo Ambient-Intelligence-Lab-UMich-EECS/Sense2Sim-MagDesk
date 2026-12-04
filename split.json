@@ -1,13 +1,13 @@
 {
   "from": {
-    "file": "/tmp/sw-site-gqsnHo/page/index.html",
-    "bytes": 52514999,
-    "sha256": "99cae15d344780a138600757c805965148b7fa095df06af9d521ff35ef1aa0ce"
+    "file": "/tmp/sw-site-YXLJL3/page/index.html",
+    "bytes": 52523139,
+    "sha256": "b3b16566e965746018f4612b30405ad693c2de4e473bc0addd1c98f3d32ac2a9"
   },
   "page": {
     "path": "index.html",
-    "bytes": 1696754,
-    "sha256": "6f8f0add614e0810af7b1aaac0c0808a7a1bc50da7cfa6d71d4a75b9115aba4b"
+    "bytes": 1704894,
+    "sha256": "40408bc6e31fe6f2aa86e79ae436c8a528f10fa20b98b38f57396d5a5fa9aa94"
   },
   "library": "/nfs/turbo/coe-kesuniot1/senseweaver/library/current",
   "kb": "/nfs/turbo/coe-kesuniot1/senseweaver/staging/2026-11-18-a61/kit85/kb/kb.json",
